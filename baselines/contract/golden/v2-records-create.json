@@ -1,0 +1,26 @@
+{
+  "name": "v2-records-create",
+  "request": {
+    "method": "POST",
+    "path": "/api/v2/tables/md5cmi0ng5d3vip/records",
+    "body": [
+      {
+        "OrderRef": "GOLDEN-V2",
+        "CustomerEmail": "golden2@example.test",
+        "Amount": 20.5,
+        "Status": "pending"
+      }
+    ]
+  },
+  "status": 200,
+  "durationMs": 15.22,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"e-DGqiwiWZhekJ3NHJe4g63SuQZy0\""
+  },
+  "body": [
+    {
+      "Id": 10002
+    }
+  ]
+}

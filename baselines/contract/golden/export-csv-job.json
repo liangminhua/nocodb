@@ -1,0 +1,24 @@
+{
+  "name": "export-csv-job",
+  "request": {
+    "method": "POST",
+    "path": "/api/v2/jobs/pqj8xo93y7cqe77"
+  },
+  "status": 201,
+  "body": {
+    "id": "jobb5w1ljjyv3elnw",
+    "job": "data-export",
+    "status": "completed",
+    "result": {
+      "timestamp": "2026-12-15T15:34:16.248Z",
+      "type": "csv",
+      "title": "baseline_perf - Orders (PaidOrders) 2026-12-15_15-34",
+      "url": "dltemp/dOevra1zois6iOY3/1797361200000/data-export/2026-12-15/23/md5cmi0ng5d3vip/8891b6dd98403c81cb74964739bc15b4f079b22a13594c78/baseline_perf - Orders (PaidOrders) 2026-12-15_15-34.csv"
+    },
+    "fk_user_id": "usfog9wj7xssl5zz",
+    "fk_workspace_id": "wmx21mxr",
+    "base_id": "pqj8xo93y7cqe77",
+    "created_at": "2026-12-15 15:34:15.773+00:00",
+    "updated_at": "2026-12-15 15:34:16.248+00:00"
+  }
+}

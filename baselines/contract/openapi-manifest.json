@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-15T15:32:31.386Z",
+  "baseId": "pqj8xo93y7cqe77",
+  "specs": {
+    "v1": {
+      "endpoint": "/api/v1/db/meta/projects/pqj8xo93y7cqe77/swagger.json",
+      "file": "/workspace/nocodb-ztx4rpcg/baselines/contract/openapi/openapi-v1.json",
+      "openapi": "3.0.0",
+      "info": {
+        "title": "nocodb",
+        "version": "1.0"
+      },
+      "pathCount": 23,
+      "schemaCount": 13,
+      "sha256": "7c04813672868a58a9939f37b806487fb7912ecbfba7854c81da5b54003ccf2d",
+      "perBasePaths": 9
+    },
+    "v2": {
+      "endpoint": "/api/v2/meta/bases/pqj8xo93y7cqe77/swagger.json",
+      "file": "/workspace/nocodb-ztx4rpcg/baselines/contract/openapi/openapi-v2.json",
+      "openapi": "3.0.0",
+      "info": {
+        "title": "nocodb",
+        "version": "2.0"
+      },
+      "pathCount": 6,
+      "schemaCount": 9,
+      "sha256": "02d4a8b41a0442db819a66ef010301b5c56e9b577c9a0c4892858f2f9e614d83",
+      "perBasePaths": 6
+    },
+    "v3": {
+      "endpoint": "/api/v3/meta/bases/pqj8xo93y7cqe77/swagger.json",
+      "file": "/workspace/nocodb-ztx4rpcg/baselines/contract/openapi/openapi-v3.json",
+      "openapi": "3.1.0",
+      "info": {
+        "title": "NocoDB v3",
+        "version": "3.0",
+        "description": "NocoDB API Documentation"
+      },
+      "pathCount": 6,
+      "schemaCount": 11,
+      "sha256": "c281f018e3bf86fa68229eba0f75ff6cd4329349ed0d175964374e2727006633",
+      "perBasePaths": 0
+    }
+  },
+  "staticTemplates": {
+    "swagger.json": {
+      "file": "/workspace/nocodb-ztx4rpcg/baselines/contract/openapi/static-swagger.json",
+      "openapi": "3.1.0",
+      "pathCount": 199,
+      "sha256": "ce1917b79c40f74bf279895145c73bac9e476c8c27e6a4cc5f7e59dc47676c11"
+    },
+    "swagger-v2.json": {
+      "file": "/workspace/nocodb-ztx4rpcg/baselines/contract/openapi/static-swagger-v2.json",
+      "openapi": "3.1.0",
+      "pathCount": 111,
+      "sha256": "8c17c51d336535455d8f624fe903cd4fd34363c7b7038fa837fd571d5ad66c4d"
+    },
+    "swagger-v3.json": {
+      "file": "/workspace/nocodb-ztx4rpcg/baselines/contract/openapi/static-swagger-v3.json",
+      "openapi": "3.1.0",
+      "pathCount": 57,
+      "sha256": "47e82e8d3149ab3869b262fffdeaa574f02c7af3433ed8ad1434e468d92aad35"
+    }
+  }
+}

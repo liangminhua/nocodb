@@ -1,0 +1,33 @@
+{
+  "name": "v1-data-create",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip",
+    "body": {
+      "OrderRef": "GOLDEN-V1",
+      "CustomerEmail": "golden@example.test",
+      "Amount": "10.00",
+      "Status": "pending"
+    }
+  },
+  "status": 200,
+  "durationMs": 12.1,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"ef-kneTqEjEBhfKrko6hYiAW16bSXA\""
+  },
+  "body": {
+    "Id": 10002,
+    "CreatedAt": "2026-12-15 15:34:15.551+00:00",
+    "UpdatedAt": null,
+    "nc_order": 10002,
+    "OrderRef": "GOLDEN-V1",
+    "CustomerEmail": "golden@example.test",
+    "Amount": 10,
+    "Status": "pending",
+    "OrderDate": null,
+    "IsPaid": 0,
+    "Discount": null,
+    "Notes": null
+  }
+}

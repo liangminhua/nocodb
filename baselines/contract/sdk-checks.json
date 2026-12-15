@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-12-15T15:34:49Z",
+  "finished_at": "2026-12-15T15:35:11.678Z",
+  "typecheck": {
+    "command": "pnpm --filter nocodb-sdk exec tsc -p tsconfig.json --noEmit",
+    "exit": 0
+  },
+  "jest": {
+    "command": "cd packages/nocodb-sdk && ENV_FILE=./config/.env.test jest --silent",
+    "exit": 0,
+    "suites": "83 passed, 83 total",
+    "tests": "1928 passed, 1928 total",
+    "time": "6.506 s, estimated 8 s"
+  },
+  "eslint": {
+    "command": "pnpm --filter nocodb-sdk exec eslint src --ext .ts",
+    "exit": 1
+  },
+  "logs": [
+    "baselines/contract/sdk-typecheck.log",
+    "baselines/contract/sdk-jest.log",
+    "baselines/contract/sdk-eslint.log"
+  ]
+}

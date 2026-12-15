@@ -1,0 +1,19 @@
+{
+  "name": "auth-token-bad",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/db/meta/projects/",
+    "body": null
+  },
+  "status": 401,
+  "durationMs": 3.55,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"5b-dfK6xCB1zUP9r6Zdv7U3l0gKbYQ\""
+  },
+  "body": {
+    "error": "ERR_AUTHENTICATION_REQUIRED",
+    "message": "Authentication required - Invalid token"
+  },
+  "error": "GET /api/v1/db/meta/projects/ -> 401"
+}

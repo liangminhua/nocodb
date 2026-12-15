@@ -1,0 +1,48 @@
+{
+  "name": "auth-me",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/auth/user/me",
+    "body": null
+  },
+  "status": 200,
+  "durationMs": 5.53,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"2b3-x0y26brecmowkrZnUUVfz4ovmQg\""
+  },
+  "body": {
+    "id": "usfog9wj7xssl5zz",
+    "email": "baseline@nocodb.local",
+    "email_verified": null,
+    "roles": {
+      "org-level-creator": true,
+      "super": true
+    },
+    "token_version": "a4a00c41bd917400b8dd7f985ebd6c595eeb5f6646c2282a5075baef9ad872cc86354c909a6ff45b",
+    "blocked": 0,
+    "blocked_reason": null,
+    "deleted_at": null,
+    "is_deleted": 0,
+    "meta": null,
+    "display_name": null,
+    "user_name": null,
+    "bio": null,
+    "location": null,
+    "website": null,
+    "avatar": null,
+    "is_new_user": 1,
+    "canonical_email": "baseline@nocodb.local",
+    "stripe_customer_id": null,
+    "totp_enabled": 0,
+    "last_active_at": null,
+    "sessions_revoked_at": null,
+    "workspace_roles": {
+      "workspace-level-owner": true
+    },
+    "base_roles": null,
+    "sid": "472d2dd1361a3b187566cd0186a508c3",
+    "client": "web",
+    "isAuthorized": true
+  }
+}

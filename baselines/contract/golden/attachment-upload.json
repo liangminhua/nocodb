@@ -1,0 +1,25 @@
+{
+  "name": "attachment-upload",
+  "request": {
+    "method": "POST",
+    "path": "/api/v2/storage/upload",
+    "body": "<multipart>"
+  },
+  "status": 200,
+  "durationMs": 26.4,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"141-xtYjoM5ozxrgoAdlnQOcBOhso+g\""
+  },
+  "body": [
+    {
+      "path": "download/2026/12/15/8a195299eb503f0240b8bd435701fe98190ae324/golden-1x1_zcx7ydBXdaMTzZsH.png",
+      "title": "golden-1x1.png",
+      "mimetype": "image/png",
+      "size": 70,
+      "width": 1,
+      "height": 1,
+      "signedPath": "dltemp/5JBDJBNGir7eQV0q/1797357600000/2026/12/15/8a195299eb503f0240b8bd435701fe98190ae324/golden-1x1_zcx7ydBXdaMTzZsH.png"
+    }
+  ]
+}

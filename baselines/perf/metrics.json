@@ -1,0 +1,819 @@
+{
+  "env": {
+    "measured_at": "2026-12-15T15:49:58.237Z",
+    "host": "team-5-5hwks",
+    "platform": "linux x64",
+    "node": "v24.22.1",
+    "pnpm": null,
+    "cpus": 5,
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8582C",
+    "totalMemGb": 9.8,
+    "db": {
+      "client": "sqlite3 (NocoDB default meta + data DB)",
+      "file": "/workspace/nocodb-ztx4rpcg/packages/nocodb/noco.db",
+      "sizeBytes": 12144640
+    },
+    "dataset": {
+      "ordersRows": 10000,
+      "customersRows": 200,
+      "baseId": "pqj8xo93y7cqe77",
+      "ordersTableId": "md5cmi0ng5d3vip"
+    },
+    "processEnv": {
+      "NODE_ENV": "development",
+      "ENABLE_PROFILER": "perf-tripwires",
+      "NC_PERF_LOG": "true",
+      "NC_PERF_SLOW_REQUEST_MS": "2000",
+      "NC_PERF_SLOW_QUERY_MS": "200",
+      "NC_PERF_QUERIES_PER_REQUEST": "100",
+      "NC_PROFILE_OP": "",
+      "NC_PROBE": "1",
+      "NODE_OPTIONS": " --require /workspace/nocodb-ztx4rpcg/scripts/baseline/knex-probe.cjs"
+    }
+  },
+  "bench": {
+    "iters": 60,
+    "warmup": 5,
+    "endpoints": [
+      {
+        "name": "v2 records list limit=25",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 6.66,
+          "p50": 8.78,
+          "p90": 13.29,
+          "p95": 14.45,
+          "p99": 17.77,
+          "max": 17.86,
+          "mean": 9.74
+        },
+        "throughputRps": 101.92,
+        "serverHandlingMs": {
+          "n": 60,
+          "min": 4.71,
+          "p50": 6.36,
+          "p90": 9.77,
+          "p95": 10.83,
+          "p99": 12.84,
+          "max": 14.31,
+          "mean": 7.1
+        },
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 2,
+          "dbMsPerRequest": 2.17,
+          "topStatements": [
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`created_at` as `cyp3e16rirgej9u`",
+              "count": 60
+            },
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` limit 1) __nc_alias",
+              "count": 60
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 8.83,
+        "serverCpuUtilPct": 90,
+        "serverRssMb": 462.8,
+        "responseBytes": 9781
+      },
+      {
+        "name": "v2 records list limit=100 offset=5000",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 11.29,
+          "p50": 13.28,
+          "p90": 15.92,
+          "p95": 17.25,
+          "p99": 21.17,
+          "max": 23.27,
+          "mean": 13.75
+        },
+        "throughputRps": 71.85,
+        "serverHandlingMs": {
+          "n": 60,
+          "min": 9.24,
+          "p50": 10.28,
+          "p90": 11.86,
+          "p95": 13.71,
+          "p99": 16.85,
+          "max": 18.19,
+          "mean": 10.71
+        },
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 2,
+          "dbMsPerRequest": 1.93,
+          "topStatements": [
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`created_at` as `cyp3e16rirgej9u`",
+              "count": 60
+            },
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` limit 1) __nc_alias",
+              "count": 60
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 13.83,
+        "serverCpuUtilPct": 99.4,
+        "serverRssMb": 464.1,
+        "responseBytes": 39338
+      },
+      {
+        "name": "v2 records list limit=10000 (full table)",
+        "n": 10,
+        "statuses": {
+          "200": 10
+        },
+        "latencyMs": {
+          "min": 78.6,
+          "p50": 96.11,
+          "p90": 103.13,
+          "p95": 113.59,
+          "p99": 121.95,
+          "max": 124.05,
+          "mean": 95.65
+        },
+        "throughputRps": 10.32,
+        "serverHandlingMs": {
+          "n": 10,
+          "min": 68.8,
+          "p50": 83.67,
+          "p90": 90.22,
+          "p95": 101.9,
+          "p99": 111.25,
+          "max": 113.59,
+          "mean": 83.62
+        },
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 2,
+          "dbMsPerRequest": 7.04,
+          "topStatements": [
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`created_at` as `cyp3e16rirgej9u`",
+              "count": 10
+            },
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` limit 1) __nc_alias",
+              "count": 10
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 100,
+        "serverCpuUtilPct": 103.2,
+        "serverRssMb": 612.2,
+        "responseBytes": 390390
+      },
+      {
+        "name": "v2 records view query (filter+sort) limit=100",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 14.34,
+          "p50": 17.15,
+          "p90": 25.98,
+          "p95": 27.33,
+          "p99": 31.51,
+          "max": 32.29,
+          "mean": 18.22
+        },
+        "throughputRps": 54.5,
+        "serverHandlingMs": {
+          "n": 60,
+          "min": 12.09,
+          "p50": 14.34,
+          "p90": 18.58,
+          "p95": 19.27,
+          "p99": 23.92,
+          "max": 25.04,
+          "mean": 14.92
+        },
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 2,
+          "dbMsPerRequest": 6.16,
+          "topStatements": [
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` where ((((`status` = 'paid')))) limit 1) __nc_alias",
+              "count": 60
+            },
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`order_ref` as `cius6czwanxi1xm`,",
+              "count": 60
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 16.67,
+        "serverCpuUtilPct": 90.8,
+        "serverRssMb": 611.8,
+        "responseBytes": 32967
+      },
+      {
+        "name": "v2 records where+sort limit=25",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 9.64,
+          "p50": 11.35,
+          "p90": 15.78,
+          "p95": 16.85,
+          "p99": 18.73,
+          "max": 20.71,
+          "mean": 12
+        },
+        "throughputRps": 82.8,
+        "serverHandlingMs": {
+          "n": 60,
+          "min": 7.88,
+          "p50": 9.26,
+          "p90": 12.84,
+          "p95": 14.24,
+          "p99": 16.73,
+          "max": 18.99,
+          "mean": 9.89
+        },
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 2,
+          "dbMsPerRequest": 5.8,
+          "topStatements": [
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`created_at` as `cyp3e16rirgej9u`",
+              "count": 60
+            },
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` where ((((`status` = 'paid')))) limit 1) __nc_alias",
+              "count": 60
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 10.5,
+        "serverCpuUtilPct": 86.9,
+        "serverRssMb": 612,
+        "responseBytes": 9847
+      },
+      {
+        "name": "v2 records count",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 2.99,
+          "p50": 3.17,
+          "p90": 3.98,
+          "p95": 4.21,
+          "p99": 6.32,
+          "max": 8.19,
+          "mean": 3.42
+        },
+        "throughputRps": 290.28,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 1,
+          "dbMsPerRequest": 0.69,
+          "topStatements": [
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` limit 1) __nc_alias",
+              "count": 60
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 3,
+        "serverCpuUtilPct": 87.1,
+        "serverRssMb": 612,
+        "responseBytes": 15
+      },
+      {
+        "name": "v2 records aggregate sum(Amount)",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 1.77,
+          "p50": 1.95,
+          "p90": 2.47,
+          "p95": 3.53,
+          "p99": 4.78,
+          "max": 5,
+          "mean": 2.15
+        },
+        "throughputRps": 460.17,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 0,
+          "dbMsPerRequest": 0,
+          "topStatements": []
+        },
+        "serverCpuMsPerRequest": 1.83,
+        "serverCpuUtilPct": 84.4,
+        "serverRssMb": 611.9,
+        "responseBytes": 2
+      },
+      {
+        "name": "v2 record read one",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 3.46,
+          "p50": 3.74,
+          "p90": 4.64,
+          "p95": 6.3,
+          "p99": 6.98,
+          "max": 7.36,
+          "mean": 4.08
+        },
+        "throughputRps": 243.69,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 1,
+          "dbMsPerRequest": 0.41,
+          "topStatements": [
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`created_at` as `cyp3e16rirgej9u`",
+              "count": 60
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 3.67,
+        "serverCpuUtilPct": 89.4,
+        "serverRssMb": 612.3,
+        "responseBytes": 291
+      },
+      {
+        "name": "v1 data list limit=25 (alias family)",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 6.11,
+          "p50": 6.7,
+          "p90": 8.99,
+          "p95": 11.09,
+          "p99": 13.82,
+          "max": 14.21,
+          "mean": 7.34
+        },
+        "throughputRps": 135.23,
+        "serverHandlingMs": {
+          "n": 60,
+          "min": 4.53,
+          "p50": 4.87,
+          "p90": 5.9,
+          "p95": 6.55,
+          "p99": 10.53,
+          "max": 11.8,
+          "mean": 5.27
+        },
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 2,
+          "dbMsPerRequest": 1.47,
+          "topStatements": [
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`created_at` as `cyp3e16rirgej9u`",
+              "count": 60
+            },
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` limit 1) __nc_alias",
+              "count": 60
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 6.5,
+        "serverCpuUtilPct": 87.9,
+        "serverRssMb": 612.5,
+        "responseBytes": 9781
+      },
+      {
+        "name": "v1 data list view query limit=25",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 10.31,
+          "p50": 11.6,
+          "p90": 14.55,
+          "p95": 16.85,
+          "p99": 17.08,
+          "max": 17.17,
+          "mean": 12.36
+        },
+        "throughputRps": 80.47,
+        "serverHandlingMs": {
+          "n": 60,
+          "min": 7.74,
+          "p50": 8.6,
+          "p90": 10.63,
+          "p95": 12.08,
+          "p99": 13.78,
+          "max": 14.19,
+          "mean": 9.07
+        },
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 5,
+          "dbMsPerRequest": 5.94,
+          "topStatements": [
+            {
+              "sql": "select * from `nc_views_v2` where `fk_workspace_id` = ? and `base_id` = ? and `id` = ? limit ?",
+              "count": 120
+            },
+            {
+              "sql": "select * from `nc_models_v2` where ((`type` = ?) or (`type` = ?)) and `fk_workspace_id` = ? and `base_id` = ? and `id` =",
+              "count": 60
+            },
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` where ((((`status` = 'paid')))) limit 1) __nc_alias",
+              "count": 60
+            },
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`order_ref` as `cius6czwanxi1xm`,",
+              "count": 60
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 11.67,
+        "serverCpuUtilPct": 93.9,
+        "serverRssMb": 613.8,
+        "responseBytes": 8322
+      },
+      {
+        "name": "v1 data groupby Status",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 13.38,
+          "p50": 14.37,
+          "p90": 19.39,
+          "p95": 21.09,
+          "p99": 23.75,
+          "max": 24.46,
+          "mean": 15.57
+        },
+        "throughputRps": 64.07,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 2,
+          "dbMsPerRequest": 10.54,
+          "topStatements": [
+            {
+              "sql": "select * from (select * from (with `grouped` as (select count(`id`) as `count`, NULLIF(`status`, '') as `cwcbbmb6cszbcgw",
+              "count": 60
+            },
+            {
+              "sql": "select * from (select count(*) as `count` from (with `grouped` as (select count(`id`) as `count`, NULLIF(`status`, '') a",
+              "count": 60
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 14.83,
+        "serverCpuUtilPct": 95,
+        "serverRssMb": 614.3,
+        "responseBytes": 233
+      },
+      {
+        "name": "meta table read",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 5.92,
+          "p50": 6.2,
+          "p90": 7.23,
+          "p95": 8.76,
+          "p99": 11.9,
+          "max": 12,
+          "mean": 6.6
+        },
+        "throughputRps": 148.27,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 0,
+          "dbMsPerRequest": 0,
+          "topStatements": []
+        },
+        "serverCpuMsPerRequest": 6.33,
+        "serverCpuUtilPct": 93.9,
+        "serverRssMb": 615.4,
+        "responseBytes": 26008
+      },
+      {
+        "name": "meta view+columns read",
+        "n": 60,
+        "statuses": {
+          "200": 60
+        },
+        "latencyMs": {
+          "min": 1.39,
+          "p50": 1.63,
+          "p90": 2.1,
+          "p95": 2.64,
+          "p99": 4.59,
+          "max": 5.57,
+          "mean": 1.82
+        },
+        "throughputRps": 535.44,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 0,
+          "dbMsPerRequest": 0,
+          "topStatements": []
+        },
+        "serverCpuMsPerRequest": 1.33,
+        "serverCpuUtilPct": 71.4,
+        "serverRssMb": 615.8,
+        "responseBytes": 6676
+      },
+      {
+        "name": "v2 record insert (single)",
+        "n": 20,
+        "statuses": {
+          "200": 20
+        },
+        "latencyMs": {
+          "min": 17.09,
+          "p50": 21.96,
+          "p90": 25.79,
+          "p95": 28.7,
+          "p99": 29.35,
+          "max": 29.52,
+          "mean": 22.48
+        },
+        "throughputRps": 44.39,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 9,
+          "dbMsPerRequest": 19.06,
+          "topStatements": [
+            {
+              "sql": "BEGIN;",
+              "count": 40
+            },
+            {
+              "sql": "COMMIT;",
+              "count": 40
+            },
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`created_at` as `cyp3e16rirgej9u`",
+              "count": 20
+            },
+            {
+              "sql": "select max(`nc_order`) as `max_order` from `nc_lyew___orders` limit ?",
+              "count": 20
+            },
+            {
+              "sql": "insert into `nc_lyew___orders` (`amount`, `created_at`, `created_by`, `customer_email`, `nc_order`, `order_ref`, `status",
+              "count": 20
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 8.5,
+        "serverCpuUtilPct": 37.7,
+        "serverRssMb": 617.7,
+        "responseBytes": 14
+      },
+      {
+        "name": "v2 record update (single)",
+        "n": 20,
+        "statuses": {
+          "200": 20
+        },
+        "latencyMs": {
+          "min": 17.59,
+          "p50": 21.16,
+          "p90": 24.18,
+          "p95": 25.12,
+          "p99": 26.06,
+          "max": 26.3,
+          "mean": 21.65
+        },
+        "throughputRps": 46.1,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 9,
+          "dbMsPerRequest": 18.64,
+          "topStatements": [
+            {
+              "sql": "BEGIN;",
+              "count": 40
+            },
+            {
+              "sql": "COMMIT;",
+              "count": 40
+            },
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`created_at` as `cyp3e16rirgej9u`",
+              "count": 40
+            },
+            {
+              "sql": "insert into `nc_audit_v2` (`base_id`, `created_at`, `details`, `fk_model_id`, `fk_user_id`, `fk_workspace_id`, `id`, `ip",
+              "count": 20
+            },
+            {
+              "sql": "insert into `nc_audit_v2` (`base_id`, `created_at`, `details`, `fk_model_id`, `fk_parent_id`, `fk_user_id`, `fk_workspac",
+              "count": 20
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 9,
+        "serverCpuUtilPct": 41.5,
+        "serverRssMb": 617.7,
+        "responseBytes": 12
+      },
+      {
+        "name": "v1 bulk insert 100 rows",
+        "n": 10,
+        "statuses": {
+          "200": 10
+        },
+        "latencyMs": {
+          "min": 28.52,
+          "p50": 40.27,
+          "p90": 51.88,
+          "p95": 54.09,
+          "p99": 55.86,
+          "max": 56.3,
+          "mean": 41.63
+        },
+        "throughputRps": 23.95,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 20,
+          "dbMsPerRequest": 31.84,
+          "topStatements": [
+            {
+              "sql": "insert into `nc_lyew___orders` (`amount`, `created_at`, `created_by`, `customer_email`, `nc_order`, `order_ref`, `status",
+              "count": 100
+            },
+            {
+              "sql": "BEGIN;",
+              "count": 20
+            },
+            {
+              "sql": "COMMIT;",
+              "count": 20
+            },
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`created_at` as `cyp3e16rirgej9u`",
+              "count": 10
+            },
+            {
+              "sql": "select max(`nc_order`) as `max_order` from `nc_lyew___orders` limit ?",
+              "count": 10
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 32,
+        "serverCpuUtilPct": 76.6,
+        "serverRssMb": 634.9,
+        "responseBytes": 61
+      },
+      {
+        "name": "export csv (job creation)",
+        "n": 6,
+        "statuses": {
+          "200": 6
+        },
+        "latencyMs": {
+          "min": 98.2,
+          "p50": 164.7,
+          "p90": 182.34,
+          "p95": 182.78,
+          "p99": 183.12,
+          "max": 183.21,
+          "mean": 153.2
+        },
+        "throughputRps": 6.52,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 15.83,
+          "dbMsPerRequest": 181.71,
+          "topStatements": [
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` where ((((`status` = 'paid')))) limit 1) __nc_alias",
+              "count": 36
+            },
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`order_ref` as `cius6czwanxi1xm`,",
+              "count": 35
+            },
+            {
+              "sql": "insert into `nc_jobs` (`base_id`, `created_at`, `fk_user_id`, `fk_workspace_id`, `id`, `job`, `status`, `updated_at`) va",
+              "count": 6
+            },
+            {
+              "sql": "select * from `nc_jobs` where `fk_workspace_id` = ? and `base_id` = ? and `id` = ? limit ?",
+              "count": 6
+            },
+            {
+              "sql": "select * from `nc_plugins_v2` where `category` = ? and `active` = ? limit ?",
+              "count": 6
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 181.67,
+        "serverCpuUtilPct": 118.5,
+        "serverRssMb": 639.4,
+        "responseBytes": 47
+      },
+      {
+        "name": "swagger v2 spec",
+        "n": 10,
+        "statuses": {
+          "200": 10
+        },
+        "latencyMs": {
+          "min": 2.28,
+          "p50": 3.54,
+          "p90": 27.23,
+          "p95": 32.85,
+          "p99": 37.35,
+          "max": 38.48,
+          "mean": 13.16
+        },
+        "throughputRps": 75.11,
+        "serverHandlingMs": null,
+        "sql": {
+          "source": "sqlite3-driver",
+          "queriesPerRequest": 2.6,
+          "dbMsPerRequest": 30.71,
+          "topStatements": [
+            {
+              "sql": "select * from (select count(`id`) as `count` from `nc_lyew___orders` where ((((`status` = 'paid')))) limit 1) __nc_alias",
+              "count": 13
+            },
+            {
+              "sql": "select * from (select `nc_lyew___orders`.`id` as `c4e09ri2ob4j981`, `nc_lyew___orders`.`order_ref` as `cius6czwanxi1xm`,",
+              "count": 12
+            },
+            {
+              "sql": "select * from `nc_plugins_v2` where `category` = ? and `active` = ? limit ?",
+              "count": 1
+            }
+          ]
+        },
+        "serverCpuMsPerRequest": 15,
+        "serverCpuUtilPct": 112.7,
+        "serverRssMb": 639.3,
+        "responseBytes": 15549
+      }
+    ],
+    "concurrency": {
+      "concurrency": 8,
+      "requests": 160,
+      "latencyMs": {
+        "n": 160,
+        "min": 76.42,
+        "p50": 118.3,
+        "p90": 128.83,
+        "p95": 130.07,
+        "p99": 132.11,
+        "max": 132.19,
+        "mean": 113.92
+      },
+      "throughputRps": 68.89,
+      "statuses": {
+        "200": 160
+      },
+      "sql": {
+        "source": "sqlite3-driver",
+        "queriesPerRequest": 2.66,
+        "dbMsPerRequest": 11.75
+      },
+      "serverCpuUtilPct": 99.5,
+      "serverRssMb": 639.3
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "swagger-v3",
+  "request": {
+    "method": "GET",
+    "path": "/api/v3/meta/bases/pqj8xo93y7cqe77/swagger.json",
+    "body": null
+  },
+  "status": 200,
+  "durationMs": 3.95,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"a7d4-TlnOESY44l/yuU7v34oWSS9ynZQ\""
+  },
+  "body": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "NocoDB v3",
+      "version": "3.0",
+      "description": "NocoDB API Documentation"
+    },
+    "pathCount": 6
+  }
+}

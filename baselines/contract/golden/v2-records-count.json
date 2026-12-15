@@ -1,0 +1,17 @@
+{
+  "name": "v2-records-count",
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/tables/md5cmi0ng5d3vip/records/count",
+    "body": null
+  },
+  "status": 200,
+  "durationMs": 3.68,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"f-lgf6MsYiGrdt2PsSQB76V45Dk4k\""
+  },
+  "body": {
+    "count": 10001
+  }
+}

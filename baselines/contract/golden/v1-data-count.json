@@ -1,0 +1,17 @@
+{
+  "name": "v1-data-count",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/count",
+    "body": null
+  },
+  "status": 200,
+  "durationMs": 6.14,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"f-lgf6MsYiGrdt2PsSQB76V45Dk4k\""
+  },
+  "body": {
+    "count": 10001
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "v1-data-delete",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/10002",
+    "body": null
+  },
+  "status": 200,
+  "durationMs": 13.37,
+  "headers": {
+    "content-type": "text/html; charset=utf-8",
+    "etag": "W/\"1-NWoZK3kTsExUV00Ywo1G5jlUKKs\""
+  },
+  "body": 1
+}

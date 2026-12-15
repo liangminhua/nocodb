@@ -1,0 +1,19 @@
+{
+  "name": "v2-records-404",
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/tables/md5cmi0ng5d3vip/records/99999999",
+    "body": null
+  },
+  "status": 404,
+  "durationMs": 12.68,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"48-9zHeIWgrGj5zK+F/0Rhu9+az6js\""
+  },
+  "body": {
+    "error": "ERR_RECORD_NOT_FOUND",
+    "message": "Record '99999999' not found"
+  },
+  "error": "GET /api/v2/tables/md5cmi0ng5d3vip/records/99999999 -> 404"
+}

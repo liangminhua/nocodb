@@ -1,0 +1,30 @@
+{
+  "name": "v1-data-update",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/10002",
+    "body": {
+      "Status": "paid"
+    }
+  },
+  "status": 200,
+  "durationMs": 18.08,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"107-UVs1kC6mP7X+diOc4WwwMp7KpAk\""
+  },
+  "body": {
+    "Id": 10002,
+    "CreatedAt": "2026-12-15 15:34:15.551+00:00",
+    "UpdatedAt": "2026-12-15 15:34:15.569+00:00",
+    "nc_order": 10002,
+    "OrderRef": "GOLDEN-V1",
+    "CustomerEmail": "golden@example.test",
+    "Amount": 10,
+    "Status": "paid",
+    "OrderDate": null,
+    "IsPaid": 0,
+    "Discount": null,
+    "Notes": null
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "auth-signup-conflict",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/user/signup",
+    "body": {
+      "email": "baseline@nocodb.local",
+      "password": "Baseline#12345"
+    }
+  },
+  "status": 400,
+  "durationMs": 91.97,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"dc-fkcKv+jlY3rwaE53hiSOxyoqRnA\""
+  },
+  "body": {
+    "msg": "Unable to sign up with this email. If you already have an account, sign in or use \"Forgot password\". If you were invited, use the link in your invite email. If you use Google or SSO, sign in with that option."
+  },
+  "error": "POST /api/v1/auth/user/signup -> 400"
+}

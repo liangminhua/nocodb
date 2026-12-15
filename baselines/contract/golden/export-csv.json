@@ -1,0 +1,21 @@
+{
+  "name": "export-csv",
+  "request": {
+    "method": "POST",
+    "path": "/api/v2/export/vww3qzdxqlf7xw2d/csv",
+    "body": {
+      "delimiter": ",",
+      "encoding": "utf-8"
+    }
+  },
+  "status": 200,
+  "durationMs": 9.33,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"2f-anOe7aLaryfuR6/98GNg+4IBoAE\""
+  },
+  "body": {
+    "id": "jobb5w1ljjyv3elnw",
+    "name": "data-export"
+  }
+}

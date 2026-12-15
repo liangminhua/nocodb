@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-15T15:32:24.088Z",
+  "base_url": "http://127.0.0.1:8080",
+  "baseId": "pqj8xo93y7cqe77",
+  "baseTitle": "baseline_perf",
+  "customersTableId": "mivhasp86qtjr3t",
+  "ordersTableId": "md5cmi0ng5d3vip",
+  "ordersGrid1ViewId": "vws4oalndc9cwzny",
+  "ordersPaidViewId": "vww3qzdxqlf7xw2d",
+  "customersRows": 200,
+  "ordersRows": 10000,
+  "requestedRows": 10000,
+  "columns": [
+    "Orders: Id, OrderRef, CustomerEmail, Amount(Decimal 2), Status(SingleSelect), OrderDate(Date), IsPaid(Checkbox), Discount(Decimal 2), Notes(LongText)",
+    "Customers: Id, Name, Email, Country, Tier(SingleSelect)"
+  ],
+  "notes": "No LTAR relation: creating a belongs-to link through the REST API on this build returns the related table title as the column name and link values read back as 0, so relation paths are excluded from this baseline (see report limitations)."
+}

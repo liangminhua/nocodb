@@ -1,0 +1,19 @@
+{
+  "name": "export-unknown-view",
+  "request": {
+    "method": "POST",
+    "path": "/api/v2/export/vwnotexist/csv",
+    "body": {}
+  },
+  "status": 404,
+  "durationMs": 3.9,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"46-RnGhYMo7GQ2/olUy2bUh9RadRNU\""
+  },
+  "body": {
+    "error": "ERR_VIEW_NOT_FOUND",
+    "message": "View 'vwnotexist' not found"
+  },
+  "error": "POST /api/v2/export/vwnotexist/csv -> 404"
+}

@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-12-15T15:56:12.115Z",
+  "inputs": [
+    "baselines/perf/backend.log"
+  ],
+  "calls": 5252,
+  "totalMs": {
+    "n": 5252,
+    "min": 0.5,
+    "p50": 5.8,
+    "p90": 107.6,
+    "p95": 115.5,
+    "p99": 124,
+    "max": 231.3,
+    "mean": 31.11
+  },
+  "dbQueryMs": {
+    "n": 5252,
+    "min": 0.3,
+    "p50": 4.3,
+    "p90": 106,
+    "p95": 114.2,
+    "p99": 123,
+    "max": 132.7,
+    "mean": 29.04
+  },
+  "stageTotalsMs": {
+    "build": 318,
+    "dbQuery": 152503.9,
+    "lookupSetup": 1.5,
+    "attachment": 1.8,
+    "date": 9874.3,
+    "formulaNonFinite": 0.3,
+    "user": 413.2,
+    "json": 1.1,
+    "substituteIds": 112.4
+  },
+  "byRows": {
+    "1": {
+      "calls": 2914,
+      "totalP50": 2.5,
+      "totalP95": 112.33,
+      "dbQueryP50": 2.4
+    },
+    "2-25": {
+      "calls": 1503,
+      "totalP50": 6.2,
+      "totalP95": 120.39,
+      "dbQueryP50": 4.7
+    },
+    "26-100": {
+      "calls": 390,
+      "totalP50": 9.6,
+      "totalP95": 14.6,
+      "dbQueryP50": 4.3
+    },
+    "101-500": {
+      "calls": 429,
+      "totalP50": 58.1,
+      "totalP95": 109.08,
+      "dbQueryP50": 47.8
+    },
+    ">500": {
+      "calls": 16,
+      "totalP50": 71.25,
+      "totalP95": 137.78,
+      "dbQueryP50": 7.85
+    }
+  },
+  "tripwires": {},
+  "tripwireSamples": []
+}

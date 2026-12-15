@@ -1,0 +1,23 @@
+{
+  "name": "v2-records-delete",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v2/tables/md5cmi0ng5d3vip/records",
+    "body": [
+      {
+        "Id": 10002
+      }
+    ]
+  },
+  "status": 200,
+  "durationMs": 27.84,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"e-DGqiwiWZhekJ3NHJe4g63SuQZy0\""
+  },
+  "body": [
+    {
+      "Id": 10002
+    }
+  ]
+}

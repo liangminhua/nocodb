@@ -1,0 +1,22 @@
+{
+  "name": "swagger-v2",
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/meta/bases/pqj8xo93y7cqe77/swagger.json",
+    "body": null
+  },
+  "status": 200,
+  "durationMs": 4.05,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"3cbd-TprWsubQktquwpDEiK28fA1tVfw\""
+  },
+  "body": {
+    "openapi": "3.0.0",
+    "info": {
+      "title": "nocodb",
+      "version": "2.0"
+    },
+    "pathCount": 6
+  }
+}

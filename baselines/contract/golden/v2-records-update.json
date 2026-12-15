@@ -1,0 +1,24 @@
+{
+  "name": "v2-records-update",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v2/tables/md5cmi0ng5d3vip/records",
+    "body": [
+      {
+        "Id": 10002,
+        "Status": "paid"
+      }
+    ]
+  },
+  "status": 200,
+  "durationMs": 13.19,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"e-DGqiwiWZhekJ3NHJe4g63SuQZy0\""
+  },
+  "body": [
+    {
+      "Id": 10002
+    }
+  ]
+}

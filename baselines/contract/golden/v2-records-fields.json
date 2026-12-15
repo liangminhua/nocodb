@@ -1,0 +1,38 @@
+{
+  "name": "v2-records-fields",
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/tables/md5cmi0ng5d3vip/records?fields=OrderRef,Amount&limit=3",
+    "body": null
+  },
+  "status": 200,
+  "durationMs": 11.88,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"e5-of5TugImRySoLZZsTrZhtJAXpTY\"",
+    "xc-db-response": "7.654"
+  },
+  "body": {
+    "list": [
+      {
+        "OrderRef": "ORD-000001",
+        "Amount": 620.52
+      },
+      {
+        "OrderRef": "ORD-000002",
+        "Amount": 4662.86
+      },
+      {
+        "OrderRef": "ORD-000003",
+        "Amount": 1560.33
+      }
+    ],
+    "pageInfo": {
+      "totalRows": 10001,
+      "page": 1,
+      "pageSize": 3,
+      "isFirstPage": true,
+      "isLastPage": false
+    }
+  }
+}

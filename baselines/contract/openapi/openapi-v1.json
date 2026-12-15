@@ -1,0 +1,2231 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "nocodb",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080"
+    },
+    {
+      "url": "{customUrl}",
+      "variables": {
+        "customUrl": {
+          "default": "http://127.0.0.1:8080",
+          "description": "Provide custom nocodb app base url"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t": {
+      "get": {
+        "summary": "Customers list",
+        "operationId": "customers-db-table-row-list",
+        "description": "List of all rows from Customers table and response data fields can be filtered based on query params.",
+        "tags": [
+          "Customers"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Array of field names or comma separated filed names to include in the response objects. In array syntax pass it like `fields[]=field1&fields[]=field2` or alternately `fields=field1,field2`."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Comma separated field names to sort rows, rows will sort in ascending order based on provided columns. To sort in descending order provide `-` prefix along with column name, like `-field`. Example : `sort=field1,-field2`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 1
+            },
+            "in": "query",
+            "name": "limit",
+            "description": "The `limit` parameter used for pagination, the response collection size depends on limit value with default value `25` and maximum value `1000`, which can be overridden by environment variables `NC_DB_QUERY_LIMIT_DEFAULT` and `NC_DB_QUERY_LIMIT_MAX` respectively.",
+            "example": 25
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "in": "query",
+            "name": "shuffle",
+            "description": "The `shuffle` parameter used for pagination, the response will be shuffled if it is set to 1.",
+            "example": 0
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "in": "query",
+            "name": "offset",
+            "description": "The `offset` parameter used for pagination, the value helps to select collection from a certain index.",
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CustomersResponse"
+                      }
+                    },
+                    "PageInfo": {
+                      "$ref": "#/components/schemas/Paginated"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Customers create",
+        "description": "Insert a new row in table by providing a key value pair object where key refers to the column alias. All the required fields should be included with payload excluding `autoincrement` and column with default value.",
+        "operationId": "customers-create",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomersResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomersRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t/{rowId}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "rowId",
+          "in": "path",
+          "required": true,
+          "example": 1,
+          "description": "Primary key of the record you want to read. If the table have composite primary key then combine them by using `___` and pass it as primary key."
+        }
+      ],
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Array of field names or comma separated filed names to include in the response objects. In array syntax pass it like `fields[]=field1&fields[]=field2` or alternately `fields=field1,field2`."
+          }
+        ],
+        "summary": "Customers read",
+        "description": "Read a row data by using the **primary key** column value.",
+        "operationId": "customers-read",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomersResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      },
+      "patch": {
+        "summary": "Customers update",
+        "operationId": "customers-update",
+        "description": "Partial update row in table by providing a key value pair object where key refers to the column alias. You need to only include columns which you want to update.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomersRequest"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Customers delete",
+        "operationId": "customers-delete",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "description": "Delete a row by using the **primary key** column value."
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t/count": {
+      "get": {
+        "summary": "Customers count",
+        "operationId": "customers-count",
+        "description": "Get rows count of a table by applying optional filters.",
+        "tags": [
+          "Customers"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t/find-one": {
+      "get": {
+        "summary": "Customers find-one",
+        "operationId": "customers-db-table-row-find-one",
+        "description": "Find first record matching the conditions.",
+        "tags": [
+          "Customers"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Array of field names or comma separated filed names to include in the response objects. In array syntax pass it like `fields[]=field1&fields[]=field2` or alternately `fields=field1,field2`."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Comma separated field names to sort rows, rows will sort in ascending order based on provided columns. To sort in descending order provide `-` prefix along with column name, like `-field`. Example : `sort=field1,-field2`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomersResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t/groupby": {
+      "get": {
+        "summary": "Customers groupby",
+        "operationId": "customers-groupby",
+        "description": "Group by a column.",
+        "tags": [
+          "Customers"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "column_name",
+            "description": "Column name of the column you want to group by, eg. `column_name=column1`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Comma separated field names to sort rows, rows will sort in ascending order based on provided columns. To sort in descending order provide `-` prefix along with column name, like `-field`. Example : `sort=field1,-field2`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 1
+            },
+            "in": "query",
+            "name": "limit",
+            "description": "The `limit` parameter used for pagination, the response collection size depends on limit value with default value `25` and maximum value `1000`, which can be overridden by environment variables `NC_DB_QUERY_LIMIT_DEFAULT` and `NC_DB_QUERY_LIMIT_MAX` respectively.",
+            "example": 25
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "in": "query",
+            "name": "offset",
+            "description": "The `offset` parameter used for pagination, the value helps to select collection from a certain index.",
+            "example": 0
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "in": "query",
+            "name": "shuffle",
+            "description": "The `shuffle` parameter used for pagination, the response will be shuffled if it is set to 1.",
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Groupby"
+                      }
+                    },
+                    "PageInfo": {
+                      "$ref": "#/components/schemas/Paginated"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/bulk/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t": {
+      "post": {
+        "summary": "Customers bulk insert",
+        "description": "To insert large amount of data in a single api call you can use this api. It's similar to insert method but here you can pass array of objects to insert into table. Array object will be key value paired column name and value.",
+        "operationId": "customers-bulk-create",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Customers bulk  update",
+        "description": "To update multiple records using it's primary key you can use this api. Bulk updated api accepts array object in which each object should contain it's primary columns value mapped to corresponding alias. In addition to primary key you can include the fields which you want to update",
+        "operationId": "customers-bulk-update",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Customers bulk delete by IDs",
+        "description": "To delete multiple records using it's primary key you can use this api. Bulk delete api accepts array object in which each object should contain it's primary columns value mapped to corresponding alias.",
+        "operationId": "customers-bulk-delete",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/bulk/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t/all": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "in": "query",
+          "name": "where",
+          "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+        }
+      ],
+      "patch": {
+        "summary": "Customers Bulk update with conditions",
+        "description": "This api helps you update multiple table rows in a single api call. You don't have to pass the record id instead you can filter records and apply the changes to filtered records. Payload is similar as normal update in which you can pass any partial row data to be updated.",
+        "operationId": "customers-bulk-update-all",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Bulk delete with conditions",
+        "description": "This api helps you delete multiple table rows in a single api call. You don't have to pass the record id instead you can filter records and delete filtered records.",
+        "operationId": "customers-bulk-delete-all",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t/views/vw6a3w0ypckbr2pg": {
+      "get": {
+        "summary": "Customers list",
+        "operationId": "Customers-Customers-row-list",
+        "description": "List of all rows from Customers grid view and data of fields can be filtered based on query params. Data and fields in a grid view will be filtered and sorted by default based on the applied options in Dashboard.",
+        "tags": [
+          "Customers ( Customers grid )"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Array of field names or comma separated filed names to include in the response objects. In array syntax pass it like `fields[]=field1&fields[]=field2` or alternately `fields=field1,field2`."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Comma separated field names to sort rows, rows will sort in ascending order based on provided columns. To sort in descending order provide `-` prefix along with column name, like `-field`. Example : `sort=field1,-field2`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CustomersCustomersGridResponse"
+                      }
+                    },
+                    "PageInfo": {
+                      "$ref": "#/components/schemas/Paginated"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Customers create",
+        "description": "Insert a new row in table by providing a key value pair object where key refers to the column alias. All the required fields should be included with payload excluding `autoincrement` and column with default value.",
+        "operationId": "Customers-Customers-row-create",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers ( Customers grid )"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomersCustomersGridRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t/views/vw6a3w0ypckbr2pg/count": {
+      "get": {
+        "summary": "Customers count",
+        "operationId": "Customers-Customers-row-count",
+        "description": "",
+        "tags": [
+          "Customers ( Customers grid )"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/mivhasp86qtjr3t/views/vw6a3w0ypckbr2pg/{rowId}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "rowId",
+          "in": "path",
+          "required": true,
+          "example": 1,
+          "description": "Primary key of the record you want to read. If the table have composite primary key then combine them by using `___` and pass it as primary key."
+        }
+      ],
+      "get": {
+        "summary": "Customers read",
+        "description": "Read a row data by using the **primary key** column value.",
+        "operationId": "Customers-Customers-row-read",
+        "responses": {
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomersCustomersGridResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers ( Customers grid )"
+        ]
+      },
+      "patch": {
+        "summary": "Customers update",
+        "description": "Partial update row in table by providing a key value pair object where key refers to the column alias. You need to only include columns which you want to update.",
+        "operationId": "Customers-Customers-row-update",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Customers ( Customers grid )"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomersCustomersGridRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Customers delete",
+        "operationId": "Customers-Customers-row-delete",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Customers ( Customers grid )"
+        ],
+        "description": "Delete a row by using the **primary key** column value."
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip": {
+      "get": {
+        "summary": "Orders list",
+        "operationId": "orders-db-table-row-list",
+        "description": "List of all rows from Orders table and response data fields can be filtered based on query params.",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Array of field names or comma separated filed names to include in the response objects. In array syntax pass it like `fields[]=field1&fields[]=field2` or alternately `fields=field1,field2`."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Comma separated field names to sort rows, rows will sort in ascending order based on provided columns. To sort in descending order provide `-` prefix along with column name, like `-field`. Example : `sort=field1,-field2`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 1
+            },
+            "in": "query",
+            "name": "limit",
+            "description": "The `limit` parameter used for pagination, the response collection size depends on limit value with default value `25` and maximum value `1000`, which can be overridden by environment variables `NC_DB_QUERY_LIMIT_DEFAULT` and `NC_DB_QUERY_LIMIT_MAX` respectively.",
+            "example": 25
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "in": "query",
+            "name": "shuffle",
+            "description": "The `shuffle` parameter used for pagination, the response will be shuffled if it is set to 1.",
+            "example": 0
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "in": "query",
+            "name": "offset",
+            "description": "The `offset` parameter used for pagination, the value helps to select collection from a certain index.",
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrdersResponse"
+                      }
+                    },
+                    "PageInfo": {
+                      "$ref": "#/components/schemas/Paginated"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Orders create",
+        "description": "Insert a new row in table by providing a key value pair object where key refers to the column alias. All the required fields should be included with payload excluding `autoincrement` and column with default value.",
+        "operationId": "orders-create",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdersRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/{rowId}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "rowId",
+          "in": "path",
+          "required": true,
+          "example": 1,
+          "description": "Primary key of the record you want to read. If the table have composite primary key then combine them by using `___` and pass it as primary key."
+        }
+      ],
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Array of field names or comma separated filed names to include in the response objects. In array syntax pass it like `fields[]=field1&fields[]=field2` or alternately `fields=field1,field2`."
+          }
+        ],
+        "summary": "Orders read",
+        "description": "Read a row data by using the **primary key** column value.",
+        "operationId": "orders-read",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders"
+        ]
+      },
+      "patch": {
+        "summary": "Orders update",
+        "operationId": "orders-update",
+        "description": "Partial update row in table by providing a key value pair object where key refers to the column alias. You need to only include columns which you want to update.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersRequest"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Orders delete",
+        "operationId": "orders-delete",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "description": "Delete a row by using the **primary key** column value."
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/count": {
+      "get": {
+        "summary": "Orders count",
+        "operationId": "orders-count",
+        "description": "Get rows count of a table by applying optional filters.",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/find-one": {
+      "get": {
+        "summary": "Orders find-one",
+        "operationId": "orders-db-table-row-find-one",
+        "description": "Find first record matching the conditions.",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Array of field names or comma separated filed names to include in the response objects. In array syntax pass it like `fields[]=field1&fields[]=field2` or alternately `fields=field1,field2`."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Comma separated field names to sort rows, rows will sort in ascending order based on provided columns. To sort in descending order provide `-` prefix along with column name, like `-field`. Example : `sort=field1,-field2`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/groupby": {
+      "get": {
+        "summary": "Orders groupby",
+        "operationId": "orders-groupby",
+        "description": "Group by a column.",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "column_name",
+            "description": "Column name of the column you want to group by, eg. `column_name=column1`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Comma separated field names to sort rows, rows will sort in ascending order based on provided columns. To sort in descending order provide `-` prefix along with column name, like `-field`. Example : `sort=field1,-field2`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 1
+            },
+            "in": "query",
+            "name": "limit",
+            "description": "The `limit` parameter used for pagination, the response collection size depends on limit value with default value `25` and maximum value `1000`, which can be overridden by environment variables `NC_DB_QUERY_LIMIT_DEFAULT` and `NC_DB_QUERY_LIMIT_MAX` respectively.",
+            "example": 25
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "in": "query",
+            "name": "offset",
+            "description": "The `offset` parameter used for pagination, the value helps to select collection from a certain index.",
+            "example": 0
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "in": "query",
+            "name": "shuffle",
+            "description": "The `shuffle` parameter used for pagination, the response will be shuffled if it is set to 1.",
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Groupby"
+                      }
+                    },
+                    "PageInfo": {
+                      "$ref": "#/components/schemas/Paginated"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/bulk/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip": {
+      "post": {
+        "summary": "Orders bulk insert",
+        "description": "To insert large amount of data in a single api call you can use this api. It's similar to insert method but here you can pass array of objects to insert into table. Array object will be key value paired column name and value.",
+        "operationId": "orders-bulk-create",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Orders bulk  update",
+        "description": "To update multiple records using it's primary key you can use this api. Bulk updated api accepts array object in which each object should contain it's primary columns value mapped to corresponding alias. In addition to primary key you can include the fields which you want to update",
+        "operationId": "orders-bulk-update",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Orders bulk delete by IDs",
+        "description": "To delete multiple records using it's primary key you can use this api. Bulk delete api accepts array object in which each object should contain it's primary columns value mapped to corresponding alias.",
+        "operationId": "orders-bulk-delete",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/bulk/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/all": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "in": "query",
+          "name": "where",
+          "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+        }
+      ],
+      "patch": {
+        "summary": "Orders Bulk update with conditions",
+        "description": "This api helps you update multiple table rows in a single api call. You don't have to pass the record id instead you can filter records and apply the changes to filtered records. Payload is similar as normal update in which you can pass any partial row data to be updated.",
+        "operationId": "orders-bulk-update-all",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Bulk delete with conditions",
+        "description": "This api helps you delete multiple table rows in a single api call. You don't have to pass the record id instead you can filter records and delete filtered records.",
+        "operationId": "orders-bulk-delete-all",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/views/vws4oalndc9cwzny": {
+      "get": {
+        "summary": "Orders list",
+        "operationId": "Orders-Orders-row-list",
+        "description": "List of all rows from Orders grid view and data of fields can be filtered based on query params. Data and fields in a grid view will be filtered and sorted by default based on the applied options in Dashboard.",
+        "tags": [
+          "Orders ( Orders grid )"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Array of field names or comma separated filed names to include in the response objects. In array syntax pass it like `fields[]=field1&fields[]=field2` or alternately `fields=field1,field2`."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Comma separated field names to sort rows, rows will sort in ascending order based on provided columns. To sort in descending order provide `-` prefix along with column name, like `-field`. Example : `sort=field1,-field2`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrdersOrdersGridResponse"
+                      }
+                    },
+                    "PageInfo": {
+                      "$ref": "#/components/schemas/Paginated"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Orders create",
+        "description": "Insert a new row in table by providing a key value pair object where key refers to the column alias. All the required fields should be included with payload excluding `autoincrement` and column with default value.",
+        "operationId": "Orders-Orders-row-create",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders ( Orders grid )"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdersOrdersGridRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/views/vws4oalndc9cwzny/count": {
+      "get": {
+        "summary": "Orders count",
+        "operationId": "Orders-Orders-row-count",
+        "description": "",
+        "tags": [
+          "Orders ( Orders grid )"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/views/vws4oalndc9cwzny/{rowId}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "rowId",
+          "in": "path",
+          "required": true,
+          "example": 1,
+          "description": "Primary key of the record you want to read. If the table have composite primary key then combine them by using `___` and pass it as primary key."
+        }
+      ],
+      "get": {
+        "summary": "Orders read",
+        "description": "Read a row data by using the **primary key** column value.",
+        "operationId": "Orders-Orders-row-read",
+        "responses": {
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersOrdersGridResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders ( Orders grid )"
+        ]
+      },
+      "patch": {
+        "summary": "Orders update",
+        "description": "Partial update row in table by providing a key value pair object where key refers to the column alias. You need to only include columns which you want to update.",
+        "operationId": "Orders-Orders-row-update",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "Orders ( Orders grid )"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdersOrdersGridRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Orders delete",
+        "operationId": "Orders-Orders-row-delete",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Orders ( Orders grid )"
+        ],
+        "description": "Delete a row by using the **primary key** column value."
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/views/vww3qzdxqlf7xw2d": {
+      "get": {
+        "summary": "PaidOrders list",
+        "operationId": "Orders-PaidOrders-row-list",
+        "description": "List of all rows from PaidOrders grid view and data of fields can be filtered based on query params. Data and fields in a grid view will be filtered and sorted by default based on the applied options in Dashboard.",
+        "tags": [
+          "PaidOrders ( Orders grid )"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Array of field names or comma separated filed names to include in the response objects. In array syntax pass it like `fields[]=field1&fields[]=field2` or alternately `fields=field1,field2`."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Comma separated field names to sort rows, rows will sort in ascending order based on provided columns. To sort in descending order provide `-` prefix along with column name, like `-field`. Example : `sort=field1,-field2`"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrdersPaidOrdersGridResponse"
+                      }
+                    },
+                    "PageInfo": {
+                      "$ref": "#/components/schemas/Paginated"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "PaidOrders create",
+        "description": "Insert a new row in table by providing a key value pair object where key refers to the column alias. All the required fields should be included with payload excluding `autoincrement` and column with default value.",
+        "operationId": "Orders-PaidOrders-row-create",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "PaidOrders ( Orders grid )"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdersPaidOrdersGridRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/views/vww3qzdxqlf7xw2d/count": {
+      "get": {
+        "summary": "PaidOrders count",
+        "operationId": "Orders-PaidOrders-row-count",
+        "description": "",
+        "tags": [
+          "PaidOrders ( Orders grid )"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "This can be used for filtering rows, which accepts complicated where conditions. For more info visit [here](https://docs.nocodb.com/developer-resources/rest-apis#comparison-operators). Example : `where=(field1,eq,value)`"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/db/data/v1/pqj8xo93y7cqe77/md5cmi0ng5d3vip/views/vww3qzdxqlf7xw2d/{rowId}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "rowId",
+          "in": "path",
+          "required": true,
+          "example": 1,
+          "description": "Primary key of the record you want to read. If the table have composite primary key then combine them by using `___` and pass it as primary key."
+        }
+      ],
+      "get": {
+        "summary": "PaidOrders read",
+        "description": "Read a row data by using the **primary key** column value.",
+        "operationId": "Orders-PaidOrders-row-read",
+        "responses": {
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersPaidOrdersGridResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "PaidOrders ( Orders grid )"
+        ]
+      },
+      "patch": {
+        "summary": "PaidOrders update",
+        "description": "Partial update row in table by providing a key value pair object where key refers to the column alias. You need to only include columns which you want to update.",
+        "operationId": "Orders-PaidOrders-row-update",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "PaidOrders ( Orders grid )"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdersPaidOrdersGridRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "PaidOrders delete",
+        "operationId": "Orders-PaidOrders-row-delete",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "PaidOrders ( Orders grid )"
+        ],
+        "description": "Delete a row by using the **primary key** column value."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Paginated": {
+        "title": "Paginated",
+        "type": "object",
+        "properties": {
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalRows": {
+            "type": "integer"
+          },
+          "isFirstPage": {
+            "type": "boolean"
+          },
+          "isLastPage": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "number"
+          }
+        }
+      },
+      "Attachment": {
+        "title": "Attachment",
+        "type": "object",
+        "properties": {
+          "mimetype": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          }
+        }
+      },
+      "Groupby": {
+        "title": "Groupby",
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number",
+            "description": "count"
+          },
+          "column_name": {
+            "type": "string",
+            "description": "the value of the given column"
+          }
+        }
+      },
+      "CustomersResponse": {
+        "title": "Customers Response",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nc_created_by": {
+            "type": "object"
+          },
+          "nc_updated_by": {
+            "type": "object"
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Email": {
+            "type": "string",
+            "format": "email"
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true
+          },
+          "Tier": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CustomersRequest": {
+        "title": "Customers Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Email": {
+            "type": "string",
+            "format": "email"
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true
+          },
+          "Tier": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CustomersCustomersGridResponse": {
+        "title": "Customers : Customers Response",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nc_created_by": {
+            "type": "object"
+          },
+          "nc_updated_by": {
+            "type": "object"
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Email": {
+            "type": "string",
+            "format": "email"
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true
+          },
+          "Tier": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CustomersCustomersGridRequest": {
+        "title": "Customers : Customers Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Email": {
+            "type": "string",
+            "format": "email"
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true
+          },
+          "Tier": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "OrdersResponse": {
+        "title": "Orders Response",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nc_created_by": {
+            "type": "object"
+          },
+          "nc_updated_by": {
+            "type": "object"
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "OrderRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "CustomerEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "Amount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "OrderDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "IsPaid": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Discount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "OrdersRequest": {
+        "title": "Orders Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "OrderRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "CustomerEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "Amount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "OrderDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "IsPaid": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Discount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "OrdersOrdersGridResponse": {
+        "title": "Orders : Orders Response",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nc_created_by": {
+            "type": "object"
+          },
+          "nc_updated_by": {
+            "type": "object"
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "OrderRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "CustomerEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "Amount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "OrderDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "IsPaid": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Discount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "OrdersOrdersGridRequest": {
+        "title": "Orders : Orders Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "OrderRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "CustomerEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "Amount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "OrderDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "IsPaid": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Discount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "OrdersPaidOrdersGridResponse": {
+        "title": "Orders : PaidOrders Response",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nc_created_by": {
+            "type": "object"
+          },
+          "nc_updated_by": {
+            "type": "object"
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "OrderRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "CustomerEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "Amount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "OrderDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "IsPaid": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Discount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "OrdersPaidOrdersGridRequest": {
+        "title": "Orders : PaidOrders Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "nc_order": {
+            "type": "number",
+            "nullable": true
+          },
+          "__nc_deleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "OrderRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "CustomerEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "Amount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "OrderDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "IsPaid": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Discount": {
+            "type": "string",
+            "nullable": true
+          },
+          "Notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "xcToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "xc-token",
+        "description": "API token"
+      },
+      "bearerAuth": {
+        "name": "Authorization",
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Bearer token authentication. Use 'Authorization: Bearer <token>' header format. This is an alternative to the xc-token header."
+      }
+    }
+  },
+  "security": [
+    {
+      "xcAuth": []
+    },
+    {
+      "xcToken": []
+    },
+    {
+      "bearerAuth": []
+    }
+  ]
+}

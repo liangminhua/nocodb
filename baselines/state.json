@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-15T15:32:24.088Z",
+  "base_url": "http://127.0.0.1:8080",
+  "baseId": "pqj8xo93y7cqe77",
+  "baseTitle": "baseline_perf",
+  "customersTableId": "mivhasp86qtjr3t",
+  "ordersTableId": "md5cmi0ng5d3vip",
+  "ordersGrid1ViewId": "vws4oalndc9cwzny",
+  "ordersPaidViewId": "vww3qzdxqlf7xw2d",
+  "customersRows": 200,
+  "ordersRows": 10000,
+  "requestedRows": 10000
+}

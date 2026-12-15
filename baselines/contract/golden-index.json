@@ -1,0 +1,342 @@
+{
+  "generated_at": "2026-12-15T15:34:16.358Z",
+  "baseId": "pqj8xo93y7cqe77",
+  "ordersTableId": "md5cmi0ng5d3vip",
+  "samples": [
+    {
+      "name": "auth-signin",
+      "method": "POST",
+      "path": "/api/v1/auth/user/signin",
+      "status": 200,
+      "durationMs": 115,
+      "bytes": 26
+    },
+    {
+      "name": "auth-signup-conflict",
+      "method": "POST",
+      "path": "/api/v1/auth/user/signup",
+      "status": 400,
+      "durationMs": 91.97,
+      "bytes": 220
+    },
+    {
+      "name": "auth-me",
+      "method": "GET",
+      "path": "/api/v1/auth/user/me",
+      "status": 200,
+      "durationMs": 5.53,
+      "bytes": 691
+    },
+    {
+      "name": "auth-sessions",
+      "method": "GET",
+      "path": "/api/v2/auth/user/sessions",
+      "status": 200,
+      "durationMs": 7.61,
+      "bytes": 189
+    },
+    {
+      "name": "auth-token-bad",
+      "method": "GET",
+      "path": "/api/v1/db/meta/projects/",
+      "status": 401,
+      "durationMs": 3.55,
+      "bytes": 91
+    },
+    {
+      "name": "meta-nocodb-info-v1",
+      "method": "GET",
+      "path": "/api/v1/db/meta/nocodb/info",
+      "status": 200,
+      "durationMs": 4.06,
+      "bytes": 1232
+    },
+    {
+      "name": "meta-nocodb-info-v2",
+      "method": "GET",
+      "path": "/api/v2/meta/nocodb/info",
+      "status": 200,
+      "durationMs": 2.81,
+      "bytes": 1232
+    },
+    {
+      "name": "meta-base-list",
+      "method": "GET",
+      "path": "/api/v1/db/meta/projects/",
+      "status": 200,
+      "durationMs": 3.82,
+      "bytes": 2678
+    },
+    {
+      "name": "meta-base-get",
+      "method": "GET",
+      "path": "/api/v1/db/meta/projects/pqj8xo93y7cqe77",
+      "status": 200,
+      "durationMs": 2.2,
+      "bytes": 1286
+    },
+    {
+      "name": "meta-table-list",
+      "method": "GET",
+      "path": "/api/v1/db/meta/projects/pqj8xo93y7cqe77/tables",
+      "status": 200,
+      "durationMs": 2.14,
+      "bytes": 1260
+    },
+    {
+      "name": "meta-table-get-orders",
+      "method": "GET",
+      "path": "/api/v2/meta/tables/md5cmi0ng5d3vip",
+      "status": 200,
+      "durationMs": 7.66,
+      "bytes": 26008
+    },
+    {
+      "name": "meta-view-list-orders",
+      "method": "GET",
+      "path": "/api/v1/db/meta/tables/md5cmi0ng5d3vip/views",
+      "status": 200,
+      "durationMs": 2.47,
+      "bytes": 2174
+    },
+    {
+      "name": "meta-view-list-v2",
+      "method": "GET",
+      "path": "/api/v2/meta/tables/md5cmi0ng5d3vip/views",
+      "status": 200,
+      "durationMs": 2.42,
+      "bytes": 2174
+    },
+    {
+      "name": "meta-views-filters",
+      "method": "GET",
+      "path": "/api/v1/db/meta/views/vww3qzdxqlf7xw2d/filters",
+      "status": 200,
+      "durationMs": 2,
+      "bytes": 635
+    },
+    {
+      "name": "meta-views-sorts",
+      "method": "GET",
+      "path": "/api/v1/db/meta/views/vww3qzdxqlf7xw2d/sorts",
+      "status": 200,
+      "durationMs": 2.01,
+      "bytes": 381
+    },
+    {
+      "name": "meta-views-columns",
+      "method": "GET",
+      "path": "/api/v1/db/meta/views/vww3qzdxqlf7xw2d/columns",
+      "status": 200,
+      "durationMs": 2.47,
+      "bytes": 6676
+    },
+    {
+      "name": "v1-data-list",
+      "method": "GET",
+      "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip?limit=5&page=1",
+      "status": 200,
+      "durationMs": 10.18,
+      "bytes": 2027
+    },
+    {
+      "name": "v1-data-read-one",
+      "method": "GET",
+      "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/1",
+      "status": 200,
+      "durationMs": 7.34,
+      "bytes": 386
+    },
+    {
+      "name": "v1-data-create",
+      "method": "POST",
+      "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip",
+      "status": 200,
+      "durationMs": 12.1,
+      "bytes": 239
+    },
+    {
+      "name": "v1-data-update",
+      "method": "PATCH",
+      "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/10002",
+      "status": 200,
+      "durationMs": 18.08,
+      "bytes": 263
+    },
+    {
+      "name": "v1-data-delete",
+      "method": "DELETE",
+      "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/10002",
+      "status": 200,
+      "durationMs": 13.37,
+      "bytes": 1
+    },
+    {
+      "name": "v1-data-count",
+      "method": "GET",
+      "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/count",
+      "status": 200,
+      "durationMs": 6.14,
+      "bytes": 15
+    },
+    {
+      "name": "v1-data-groupby",
+      "method": "GET",
+      "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/groupby?column_name=Status&limit=10",
+      "status": 200,
+      "durationMs": 18.02,
+      "bytes": 233
+    },
+    {
+      "name": "v1-data-view-query",
+      "method": "GET",
+      "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/views/PaidOrders?limit=5",
+      "status": 200,
+      "durationMs": 12.4,
+      "bytes": 1742
+    },
+    {
+      "name": "v2-records-list",
+      "method": "GET",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records?limit=5",
+      "status": 200,
+      "durationMs": 8.35,
+      "bytes": 2027
+    },
+    {
+      "name": "v2-records-count",
+      "method": "GET",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records/count",
+      "status": 200,
+      "durationMs": 3.68,
+      "bytes": 15
+    },
+    {
+      "name": "v2-records-aggregate",
+      "method": "GET",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/aggregate?column_name=Amount",
+      "status": 200,
+      "durationMs": 2.65,
+      "bytes": 2
+    },
+    {
+      "name": "v2-records-view-query",
+      "method": "GET",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records?viewId=vww3qzdxqlf7xw2d&limit=5",
+      "status": 200,
+      "durationMs": 11.88,
+      "bytes": 1742
+    },
+    {
+      "name": "v2-records-where-sort",
+      "method": "GET",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records?where=(Status,eq,paid)&sort=-Amount&limit=5",
+      "status": 200,
+      "durationMs": 9.11,
+      "bytes": 2047
+    },
+    {
+      "name": "v2-records-fields",
+      "method": "GET",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records?fields=OrderRef,Amount&limit=3",
+      "status": 200,
+      "durationMs": 11.88,
+      "bytes": 229
+    },
+    {
+      "name": "v2-records-create",
+      "method": "POST",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records",
+      "status": 200,
+      "durationMs": 15.22,
+      "bytes": 14
+    },
+    {
+      "name": "v2-records-read-one",
+      "method": "GET",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records/10002",
+      "status": 200,
+      "durationMs": 13.79,
+      "bytes": 225
+    },
+    {
+      "name": "v2-records-update",
+      "method": "PATCH",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records",
+      "status": 200,
+      "durationMs": 13.19,
+      "bytes": 14
+    },
+    {
+      "name": "v2-records-delete",
+      "method": "DELETE",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records",
+      "status": 200,
+      "durationMs": 27.84,
+      "bytes": 14
+    },
+    {
+      "name": "v2-records-404",
+      "method": "GET",
+      "path": "/api/v2/tables/md5cmi0ng5d3vip/records/99999999",
+      "status": 404,
+      "durationMs": 12.68,
+      "bytes": 72
+    },
+    {
+      "name": "export-csv",
+      "method": "POST",
+      "path": "/api/v2/export/vww3qzdxqlf7xw2d/csv",
+      "status": 200,
+      "durationMs": 9.33,
+      "bytes": 47
+    },
+    {
+      "name": "export-csv-job",
+      "method": "POST",
+      "path": "/api/v2/jobs/pqj8xo93y7cqe77",
+      "status": 201,
+      "durationMs": null
+    },
+    {
+      "name": "export-unknown-view",
+      "method": "POST",
+      "path": "/api/v2/export/vwnotexist/csv",
+      "status": 404,
+      "durationMs": 3.9,
+      "bytes": 70
+    },
+    {
+      "name": "attachment-upload",
+      "method": "POST",
+      "path": "/api/v2/storage/upload",
+      "status": 200,
+      "durationMs": 26.4,
+      "bytes": 321
+    },
+    {
+      "name": "swagger-v1",
+      "method": "GET",
+      "path": "/api/v1/db/meta/projects/pqj8xo93y7cqe77/swagger.json",
+      "status": 200,
+      "durationMs": 5.66,
+      "bytes": 76
+    },
+    {
+      "name": "swagger-v2",
+      "method": "GET",
+      "path": "/api/v2/meta/bases/pqj8xo93y7cqe77/swagger.json",
+      "status": 200,
+      "durationMs": 4.05,
+      "bytes": 75
+    },
+    {
+      "name": "swagger-v3",
+      "method": "GET",
+      "path": "/api/v3/meta/bases/pqj8xo93y7cqe77/swagger.json",
+      "status": 200,
+      "durationMs": 3.95,
+      "bytes": 119
+    }
+  ]
+}

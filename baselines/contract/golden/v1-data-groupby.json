@@ -1,0 +1,41 @@
+{
+  "name": "v1-data-groupby",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/db/data/noco/pqj8xo93y7cqe77/md5cmi0ng5d3vip/groupby?column_name=Status&limit=10",
+    "body": null
+  },
+  "status": 200,
+  "durationMs": 18.02,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"e9-AslLhbcUAdEWq7Gr7Fq5ww8SoLM\""
+  },
+  "body": {
+    "list": [
+      {
+        "count": 2421,
+        "Status": "cancelled"
+      },
+      {
+        "count": 2543,
+        "Status": "paid"
+      },
+      {
+        "count": 2447,
+        "Status": "pending"
+      },
+      {
+        "count": 2590,
+        "Status": "refunded"
+      }
+    ],
+    "pageInfo": {
+      "totalRows": 4,
+      "page": 1,
+      "pageSize": 10,
+      "isFirstPage": true,
+      "isLastPage": true
+    }
+  }
+}

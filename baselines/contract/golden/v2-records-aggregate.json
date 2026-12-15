@@ -1,0 +1,15 @@
+{
+  "name": "v2-records-aggregate",
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/tables/md5cmi0ng5d3vip/aggregate?column_name=Amount",
+    "body": null
+  },
+  "status": 200,
+  "durationMs": 2.65,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\""
+  },
+  "body": {}
+}

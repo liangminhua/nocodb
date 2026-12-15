@@ -1,0 +1,1942 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NocoDB v3",
+    "version": "3.0",
+    "description": "NocoDB API Documentation"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080"
+    },
+    {
+      "url": "{customUrl}",
+      "variables": {
+        "customUrl": {
+          "default": "http://127.0.0.1:8080",
+          "description": "Provide custom nocodb app base url"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/api/v3/data/pqj8xo93y7cqe77/mivhasp86qtjr3t/records": {
+      "get": {
+        "summary": "Customers list",
+        "operationId": "customers-db-table-row-list",
+        "description": "List all rows from **Customers** table. Fields to be included in the response can be refined through query parameters. Additionally, filtering, sorting, and pagination can be applied to the results.",
+        "tags": [
+          "Customers"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Specify fields to include in the API response. String representing stringified JSON array of field names or field ids. \n\nExample: fields=`[\"field1\"]` or fields=`[\"field1\",\"field2\"]` will include only field1 (with field2 on 2nd example) in the response."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Allows you to specify the fields by which you want to sort the records in your API response. A string representing stringified JSON array of objects. Each object must have a 'field' property specifying the field name and an optional 'direction' property with value 'asc' or 'desc'. If **viewId** query parameter is also included, the sort included here will take precedence over any sorting configuration defined in the view. \n\nExample: sort=`[{\"direction\":\"asc\", \"field\":\"field1\"}]` will sort records in ascending order based on field1."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "Enables defining conditions to filter records in the API response. Multiple conditions can be combined using the logical operators 'and' or 'or'. Each condition consists of three components: a field name, a comparison operator, and a value.\n\nExample: where=`(field1,eq,value1)~and(field2,eq,value2)` will filter records where field1 equals value1 AND field2 equals value2.\n\nMore examples: `where=(Title,like,report)` matches records whose Title contains 'report'; `where=(Tags,anyof,urgent,bug)` matches records whose multi-select Tags has 'urgent' or 'bug'.\n\nOperators: eq, neq, ieq, nieq, gt, ge, lt, le, like, nlike, in, btw, nbtw, is, isnot, blank, notblank, checked, notchecked, anyof, allof, nanyof, nallof, isWithin (gte and lte are accepted as aliases of ge and le). `ieq` and `nieq` compare text fields ignoring letter case. Which ones apply depends on the field type, see [filtering](https://nocodb.com/docs/apis/filtering).\n\n**Date and DateTime fields** (also CreatedTime and LastModifiedTime): the operator must be followed by a sub-operator such as `exactDate`, `today` or `daysAgo`. Days are taken in the field's timezone, or UTC if it has none. `eq` matches and `neq` excludes the whole day, even when a time is given. On DateTime, CreatedTime and LastModifiedTime, `gt`, `ge`, `lt` and `le` compare to the exact instant when the value includes a time (to the millisecond on PostgreSQL and SQLite, to the second on other databases); a date-only value compares against day boundaries. Date fields always compare whole dates. A value without an offset is read in the field's timezone, so send `Z` or an explicit offset, and URL-encode `+` as `%2B`.\n\nExample: where=`(UpdatedAt,gt,exactDate,2026-01-15T10:00:00Z)` returns records updated after 10:00 UTC on 2026-01-15; where=`(UpdatedAt,gt,2026-01-15T10:00:00Z)` is rejected.\n\nIf **viewId** parameter is also included, these filters are applied on top of the view’s predefined filter configuration. \n\n**NOTE**: Maintain the specified format; do not include spaces between components of a condition. For quoting values that contain commas, parentheses or spaces, see [the `where` syntax](https://nocodb.com/docs/apis/filtering#v3-where-query-parameter)."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "in": "query",
+            "name": "page",
+            "description": "Controls pagination of the API response by specifying the page number to retrieve. By default, the first page is returned. Increment the page number to retrieve subsequent pages.\n\nExample: page=`2` will return the second page of data records in the dataset."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "in": "query",
+            "name": "nestedPage",
+            "description": "Controls pagination of nested (linked) records in the API response by specifying the page number. By default, the first page is returned; increment the page number to retrieve subsequent pages.\n\nExample: nestedPage=`2` will return the second page of nested data records in the dataset."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 25
+            },
+            "in": "query",
+            "name": "pageSize",
+            "description": "Sets the number of records returned per page. Defaults to 25; values above 1000 are capped.\n\nExample: pageSize=`100` will limit the response to 100 records per page."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "vw6a3w0ypckbr2pg"
+              ]
+            },
+            "description": "Fetches records that are visible within a specific view. If the view has sorting enabled, the API returns records in the same order as displayed in the view. Specifying a **sort** query parameter overrides the view’s sorting configuration. Similarly, a **where** query parameter applies additional filtering on top of the view’s filters. By default, all fields—including those disabled in the view—are included in the response. Use the **fields** query parameter to include or exclude specific fields and customize the output.\n\n**Views:**\n* vw6a3w0ypckbr2pg - Customers",
+            "name": "viewId",
+            "in": "query",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CustomersResponse"
+                      }
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "description": "URL of the next page"
+                    },
+                    "prev": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "description": "URL of the previous page"
+                    },
+                    "nestedNext": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "description": "URL of the next page of nested (linked) records"
+                    },
+                    "nestedPrev": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "description": "URL of the previous page of nested (linked) records"
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        }
+      },
+      "post": {
+        "summary": "Customers create",
+        "description": "Insert a new row in table by providing a key value pair object where key refers to the column alias. All the required fields should be included with payload excluding `autoincrement` and column with default value.",
+        "operationId": "customers-create",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Makes a retry safe: a repeat with the same key and request within 24 hours returns the first result instead of writing again. A request that never recorded its result answers 409 ERR_IDEMPOTENCY_KEY_OUTCOME_UNKNOWN after 10 minutes."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CustomersResponse"
+                      }
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomersRequest"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CustomersRequest"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Customers update",
+        "operationId": "customers-update",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Makes a retry safe: a repeat with the same key and request within 24 hours returns the first result instead of writing again. A request that never recorded its result answers 409 ERR_IDEMPOTENCY_KEY_OUTCOME_UNKNOWN after 10 minutes."
+          }
+        ],
+        "description": "Partial update row in table by providing a key value pair object where key refers to the column alias. You need to only include columns which you want to update.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CustomersResponse"
+                      }
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "Conflict (`ERR_RECORD_CONFLICT`) — a record's `expected` values no longer match, so nothing was written. `details.records` lists each conflicting record's current `fields` and the `mismatched` field names.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "ERR_RECORD_CONFLICT"
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "records": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "fields": {
+                                "type": "object",
+                                "additionalProperties": true
+                              },
+                              "mismatched": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "mismatched"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomersUpdateRequest"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CustomersUpdateRequest"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Customers delete",
+        "operationId": "customers-delete",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Makes a retry safe: a repeat with the same key and request within 24 hours returns the first result instead of writing again. A request that never recorded its result answers 409 ERR_IDEMPOTENCY_KEY_OUTCOME_UNKNOWN after 10 minutes."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          },
+                          "deleted": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "deleted"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "Conflict (`ERR_RECORD_CONFLICT`) — a record's `expected` values no longer match, so nothing was written. `details.records` lists each conflicting record's current `fields` and the `mismatched` field names.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "ERR_RECORD_CONFLICT"
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "records": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "fields": {
+                                "type": "object",
+                                "additionalProperties": true
+                              },
+                              "mismatched": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "mismatched"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        },
+        "tags": [
+          "Customers"
+        ],
+        "description": "Delete a row by using the **primary key** column value.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomersIdRequest"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CustomersIdRequest"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/data/pqj8xo93y7cqe77/mivhasp86qtjr3t/records/{recordId}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "recordId",
+          "in": "path",
+          "required": true,
+          "example": "1",
+          "description": "Primary key of the record you want to read."
+        },
+        {
+          "schema": {
+            "type": "string"
+          },
+          "in": "query",
+          "name": "fields",
+          "description": "Specify fields to include in the API response. String representing stringified JSON array of field names or field ids. \n\nExample: fields=`[\"field1\"]` or fields=`[\"field1\",\"field2\"]` will include only field1 (with field2 on 2nd example) in the response."
+        }
+      ],
+      "get": {
+        "summary": "Customers read",
+        "description": "Read a row data by using the **primary key** column value.",
+        "operationId": "customers-read",
+        "tags": [
+          "Customers"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        }
+      }
+    },
+    "/api/v3/data/pqj8xo93y7cqe77/mivhasp86qtjr3t/count": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "vw6a3w0ypckbr2pg"
+            ]
+          },
+          "description": "Fetches records that are visible within a specific view. If the view has sorting enabled, the API returns records in the same order as displayed in the view. Specifying a **sort** query parameter overrides the view’s sorting configuration. Similarly, a **where** query parameter applies additional filtering on top of the view’s filters. By default, all fields—including those disabled in the view—are included in the response. Use the **fields** query parameter to include or exclude specific fields and customize the output.\n\n**Views:**\n* vw6a3w0ypckbr2pg - Customers",
+          "name": "viewId",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "get": {
+        "summary": "Customers count",
+        "operationId": "customers-count",
+        "description": "Get rows count of a table by applying optional filters.",
+        "tags": [
+          "Customers"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "Enables defining conditions to filter records in the API response. Multiple conditions can be combined using the logical operators 'and' or 'or'. Each condition consists of three components: a field name, a comparison operator, and a value.\n\nExample: where=`(field1,eq,value1)~and(field2,eq,value2)` will filter records where field1 equals value1 AND field2 equals value2.\n\nMore examples: `where=(Title,like,report)` matches records whose Title contains 'report'; `where=(Tags,anyof,urgent,bug)` matches records whose multi-select Tags has 'urgent' or 'bug'.\n\nOperators: eq, neq, ieq, nieq, gt, ge, lt, le, like, nlike, in, btw, nbtw, is, isnot, blank, notblank, checked, notchecked, anyof, allof, nanyof, nallof, isWithin (gte and lte are accepted as aliases of ge and le). `ieq` and `nieq` compare text fields ignoring letter case. Which ones apply depends on the field type, see [filtering](https://nocodb.com/docs/apis/filtering).\n\n**Date and DateTime fields** (also CreatedTime and LastModifiedTime): the operator must be followed by a sub-operator such as `exactDate`, `today` or `daysAgo`. Days are taken in the field's timezone, or UTC if it has none. `eq` matches and `neq` excludes the whole day, even when a time is given. On DateTime, CreatedTime and LastModifiedTime, `gt`, `ge`, `lt` and `le` compare to the exact instant when the value includes a time (to the millisecond on PostgreSQL and SQLite, to the second on other databases); a date-only value compares against day boundaries. Date fields always compare whole dates. A value without an offset is read in the field's timezone, so send `Z` or an explicit offset, and URL-encode `+` as `%2B`.\n\nExample: where=`(UpdatedAt,gt,exactDate,2026-01-15T10:00:00Z)` returns records updated after 10:00 UTC on 2026-01-15; where=`(UpdatedAt,gt,2026-01-15T10:00:00Z)` is rejected.\n\nIf **viewId** parameter is also included, these filters are applied on top of the view’s predefined filter configuration. \n\n**NOTE**: Maintain the specified format; do not include spaces between components of a condition. For quoting values that contain commas, parentheses or spaces, see [the `where` syntax](https://nocodb.com/docs/apis/filtering#v3-where-query-parameter)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": {
+                      "count": 3
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        }
+      }
+    },
+    "/api/v3/data/pqj8xo93y7cqe77/md5cmi0ng5d3vip/records": {
+      "get": {
+        "summary": "Orders list",
+        "operationId": "orders-db-table-row-list",
+        "description": "List all rows from **Orders** table. Fields to be included in the response can be refined through query parameters. Additionally, filtering, sorting, and pagination can be applied to the results.",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "fields",
+            "description": "Specify fields to include in the API response. String representing stringified JSON array of field names or field ids. \n\nExample: fields=`[\"field1\"]` or fields=`[\"field1\",\"field2\"]` will include only field1 (with field2 on 2nd example) in the response."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "sort",
+            "description": "Allows you to specify the fields by which you want to sort the records in your API response. A string representing stringified JSON array of objects. Each object must have a 'field' property specifying the field name and an optional 'direction' property with value 'asc' or 'desc'. If **viewId** query parameter is also included, the sort included here will take precedence over any sorting configuration defined in the view. \n\nExample: sort=`[{\"direction\":\"asc\", \"field\":\"field1\"}]` will sort records in ascending order based on field1."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "Enables defining conditions to filter records in the API response. Multiple conditions can be combined using the logical operators 'and' or 'or'. Each condition consists of three components: a field name, a comparison operator, and a value.\n\nExample: where=`(field1,eq,value1)~and(field2,eq,value2)` will filter records where field1 equals value1 AND field2 equals value2.\n\nMore examples: `where=(Title,like,report)` matches records whose Title contains 'report'; `where=(Tags,anyof,urgent,bug)` matches records whose multi-select Tags has 'urgent' or 'bug'.\n\nOperators: eq, neq, ieq, nieq, gt, ge, lt, le, like, nlike, in, btw, nbtw, is, isnot, blank, notblank, checked, notchecked, anyof, allof, nanyof, nallof, isWithin (gte and lte are accepted as aliases of ge and le). `ieq` and `nieq` compare text fields ignoring letter case. Which ones apply depends on the field type, see [filtering](https://nocodb.com/docs/apis/filtering).\n\n**Date and DateTime fields** (also CreatedTime and LastModifiedTime): the operator must be followed by a sub-operator such as `exactDate`, `today` or `daysAgo`. Days are taken in the field's timezone, or UTC if it has none. `eq` matches and `neq` excludes the whole day, even when a time is given. On DateTime, CreatedTime and LastModifiedTime, `gt`, `ge`, `lt` and `le` compare to the exact instant when the value includes a time (to the millisecond on PostgreSQL and SQLite, to the second on other databases); a date-only value compares against day boundaries. Date fields always compare whole dates. A value without an offset is read in the field's timezone, so send `Z` or an explicit offset, and URL-encode `+` as `%2B`.\n\nExample: where=`(UpdatedAt,gt,exactDate,2026-01-15T10:00:00Z)` returns records updated after 10:00 UTC on 2026-01-15; where=`(UpdatedAt,gt,2026-01-15T10:00:00Z)` is rejected.\n\nIf **viewId** parameter is also included, these filters are applied on top of the view’s predefined filter configuration. \n\n**NOTE**: Maintain the specified format; do not include spaces between components of a condition. For quoting values that contain commas, parentheses or spaces, see [the `where` syntax](https://nocodb.com/docs/apis/filtering#v3-where-query-parameter)."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "in": "query",
+            "name": "page",
+            "description": "Controls pagination of the API response by specifying the page number to retrieve. By default, the first page is returned. Increment the page number to retrieve subsequent pages.\n\nExample: page=`2` will return the second page of data records in the dataset."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "in": "query",
+            "name": "nestedPage",
+            "description": "Controls pagination of nested (linked) records in the API response by specifying the page number. By default, the first page is returned; increment the page number to retrieve subsequent pages.\n\nExample: nestedPage=`2` will return the second page of nested data records in the dataset."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 25
+            },
+            "in": "query",
+            "name": "pageSize",
+            "description": "Sets the number of records returned per page. Defaults to 25; values above 1000 are capped.\n\nExample: pageSize=`100` will limit the response to 100 records per page."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "vws4oalndc9cwzny",
+                "vww3qzdxqlf7xw2d"
+              ]
+            },
+            "description": "Fetches records that are visible within a specific view. If the view has sorting enabled, the API returns records in the same order as displayed in the view. Specifying a **sort** query parameter overrides the view’s sorting configuration. Similarly, a **where** query parameter applies additional filtering on top of the view’s filters. By default, all fields—including those disabled in the view—are included in the response. Use the **fields** query parameter to include or exclude specific fields and customize the output.\n\n**Views:**\n* vws4oalndc9cwzny - Orders\n* vww3qzdxqlf7xw2d - PaidOrders",
+            "name": "viewId",
+            "in": "query",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrdersResponse"
+                      }
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "description": "URL of the next page"
+                    },
+                    "prev": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "description": "URL of the previous page"
+                    },
+                    "nestedNext": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "description": "URL of the next page of nested (linked) records"
+                    },
+                    "nestedPrev": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "description": "URL of the previous page of nested (linked) records"
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        }
+      },
+      "post": {
+        "summary": "Orders create",
+        "description": "Insert a new row in table by providing a key value pair object where key refers to the column alias. All the required fields should be included with payload excluding `autoincrement` and column with default value.",
+        "operationId": "orders-create",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Makes a retry safe: a repeat with the same key and request within 24 hours returns the first result instead of writing again. A request that never recorded its result answers 409 ERR_IDEMPOTENCY_KEY_OUTCOME_UNKNOWN after 10 minutes."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrdersResponse"
+                      }
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OrdersRequest"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/OrdersRequest"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Orders update",
+        "operationId": "orders-update",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Makes a retry safe: a repeat with the same key and request within 24 hours returns the first result instead of writing again. A request that never recorded its result answers 409 ERR_IDEMPOTENCY_KEY_OUTCOME_UNKNOWN after 10 minutes."
+          }
+        ],
+        "description": "Partial update row in table by providing a key value pair object where key refers to the column alias. You need to only include columns which you want to update.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrdersResponse"
+                      }
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "Conflict (`ERR_RECORD_CONFLICT`) — a record's `expected` values no longer match, so nothing was written. `details.records` lists each conflicting record's current `fields` and the `mismatched` field names.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "ERR_RECORD_CONFLICT"
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "records": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "fields": {
+                                "type": "object",
+                                "additionalProperties": true
+                              },
+                              "mismatched": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "mismatched"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OrdersUpdateRequest"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/OrdersUpdateRequest"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Orders delete",
+        "operationId": "orders-delete",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Makes a retry safe: a repeat with the same key and request within 24 hours returns the first result instead of writing again. A request that never recorded its result answers 409 ERR_IDEMPOTENCY_KEY_OUTCOME_UNKNOWN after 10 minutes."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          },
+                          "deleted": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "deleted"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "Conflict (`ERR_RECORD_CONFLICT`) — a record's `expected` values no longer match, so nothing was written. `details.records` lists each conflicting record's current `fields` and the `mismatched` field names.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "ERR_RECORD_CONFLICT"
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "records": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "fields": {
+                                "type": "object",
+                                "additionalProperties": true
+                              },
+                              "mismatched": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "mismatched"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        },
+        "tags": [
+          "Orders"
+        ],
+        "description": "Delete a row by using the **primary key** column value.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OrdersIdRequest"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/OrdersIdRequest"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/data/pqj8xo93y7cqe77/md5cmi0ng5d3vip/records/{recordId}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "recordId",
+          "in": "path",
+          "required": true,
+          "example": "1",
+          "description": "Primary key of the record you want to read."
+        },
+        {
+          "schema": {
+            "type": "string"
+          },
+          "in": "query",
+          "name": "fields",
+          "description": "Specify fields to include in the API response. String representing stringified JSON array of field names or field ids. \n\nExample: fields=`[\"field1\"]` or fields=`[\"field1\",\"field2\"]` will include only field1 (with field2 on 2nd example) in the response."
+        }
+      ],
+      "get": {
+        "summary": "Orders read",
+        "description": "Read a row data by using the **primary key** column value.",
+        "operationId": "orders-read",
+        "tags": [
+          "Orders"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        }
+      }
+    },
+    "/api/v3/data/pqj8xo93y7cqe77/md5cmi0ng5d3vip/count": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "vws4oalndc9cwzny",
+              "vww3qzdxqlf7xw2d"
+            ]
+          },
+          "description": "Fetches records that are visible within a specific view. If the view has sorting enabled, the API returns records in the same order as displayed in the view. Specifying a **sort** query parameter overrides the view’s sorting configuration. Similarly, a **where** query parameter applies additional filtering on top of the view’s filters. By default, all fields—including those disabled in the view—are included in the response. Use the **fields** query parameter to include or exclude specific fields and customize the output.\n\n**Views:**\n* vws4oalndc9cwzny - Orders\n* vww3qzdxqlf7xw2d - PaidOrders",
+          "name": "viewId",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "get": {
+        "summary": "Orders count",
+        "operationId": "orders-count",
+        "description": "Get rows count of a table by applying optional filters.",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "where",
+            "description": "Enables defining conditions to filter records in the API response. Multiple conditions can be combined using the logical operators 'and' or 'or'. Each condition consists of three components: a field name, a comparison operator, and a value.\n\nExample: where=`(field1,eq,value1)~and(field2,eq,value2)` will filter records where field1 equals value1 AND field2 equals value2.\n\nMore examples: `where=(Title,like,report)` matches records whose Title contains 'report'; `where=(Tags,anyof,urgent,bug)` matches records whose multi-select Tags has 'urgent' or 'bug'.\n\nOperators: eq, neq, ieq, nieq, gt, ge, lt, le, like, nlike, in, btw, nbtw, is, isnot, blank, notblank, checked, notchecked, anyof, allof, nanyof, nallof, isWithin (gte and lte are accepted as aliases of ge and le). `ieq` and `nieq` compare text fields ignoring letter case. Which ones apply depends on the field type, see [filtering](https://nocodb.com/docs/apis/filtering).\n\n**Date and DateTime fields** (also CreatedTime and LastModifiedTime): the operator must be followed by a sub-operator such as `exactDate`, `today` or `daysAgo`. Days are taken in the field's timezone, or UTC if it has none. `eq` matches and `neq` excludes the whole day, even when a time is given. On DateTime, CreatedTime and LastModifiedTime, `gt`, `ge`, `lt` and `le` compare to the exact instant when the value includes a time (to the millisecond on PostgreSQL and SQLite, to the second on other databases); a date-only value compares against day boundaries. Date fields always compare whole dates. A value without an offset is read in the field's timezone, so send `Z` or an explicit offset, and URL-encode `+` as `%2B`.\n\nExample: where=`(UpdatedAt,gt,exactDate,2026-01-15T10:00:00Z)` returns records updated after 10:00 UTC on 2026-01-15; where=`(UpdatedAt,gt,2026-01-15T10:00:00Z)` is rejected.\n\nIf **viewId** parameter is also included, these filters are applied on top of the view’s predefined filter configuration. \n\n**NOTE**: Maintain the specified format; do not include spaces between components of a condition. For quoting values that contain commas, parentheses or spaces, see [the `where` syntax](https://nocodb.com/docs/apis/filtering#v3-where-query-parameter)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": {
+                      "count": 3
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Attachment": {
+        "title": "Attachment",
+        "type": "object",
+        "properties": {
+          "mimetype": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Error code",
+            "example": "ERR_INVALID_FILTER"
+          },
+          "message": {
+            "type": "string",
+            "example": "Invalid filter field 'Nope' not found"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
+      "LinkedRecord": {
+        "title": "Linked record",
+        "type": "object",
+        "description": "A record from the related table. `fields` holds the requested fields, or the display value by default.",
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "description": "Record identifier (primary key value)"
+          },
+          "id_fields": {
+            "type": "object",
+            "description": "Individual primary key field values as object"
+          },
+          "fields": {
+            "type": "object",
+            "description": "Record fields data"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "CustomersResponse": {
+        "title": "Customers Response",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "description": "Record identifier (primary key value)"
+          },
+          "id_fields": {
+            "type": "object",
+            "description": "Individual primary key field values as object",
+            "properties": {
+              "Id": {
+                "type": "integer"
+              }
+            }
+          },
+          "fields": {
+            "type": "object",
+            "description": "Record fields data (excluding primary key)",
+            "properties": {
+              "CreatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "UpdatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "email"
+              },
+              "Country": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Tier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "CustomersRequest": {
+        "title": "Customers Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "fields": {
+            "type": "object",
+            "description": "Record fields data to be created/updated",
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "email"
+              },
+              "Country": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Tier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "fields"
+        ]
+      },
+      "CustomersUpdateRequest": {
+        "title": "Customers Update Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "description": "Record identifier (primary key value) for the record to be updated"
+          },
+          "fields": {
+            "type": "object",
+            "description": "Record fields data to be updated",
+            "properties": {
+              "Name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "email"
+              },
+              "Country": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Tier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "type": "object",
+            "description": "Update only if the record still holds these values, checked by the server in the same transaction; otherwise nothing is written and the call answers 409. Keys are field names, values are compared for equality as a read returns them (`null` means empty; `{ \"blank\": true }` and `{ \"notblank\": true }` also work, and are the only forms a link field takes). To link records only while no other record has them (has-many, one-to-one), update them from the other table with `{ \"blank\": true }` on their link field back. `UpdatedAt` serves as the record's version, except on MySQL, SQL Server and Oracle, which store it to the second and refuse it. A link condition doesn't hold against a plain link write to a has-many or many-to-many field. In a bulk call every condition must hold, or no record is written.",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "fields"
+        ]
+      },
+      "CustomersIdRequest": {
+        "title": "Customers Id Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "description": "Record identifier (primary key value) for the record to be deleted"
+          },
+          "expected": {
+            "type": "object",
+            "description": "Delete only if the record still holds these values, checked by the server in the same transaction; otherwise nothing is written and the call answers 409. Keys are field names, values are compared for equality as a read returns them (`null` means empty; `{ \"blank\": true }` and `{ \"notblank\": true }` also work, and are the only forms a link field takes). `UpdatedAt` serves as the record's version, except on MySQL, SQL Server and Oracle, which store it to the second and refuse it. A link condition doesn't hold against a plain link write to a has-many or many-to-many field. In a bulk call every condition must hold, or no record is written.",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "OrdersResponse": {
+        "title": "Orders Response",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "description": "Record identifier (primary key value)"
+          },
+          "id_fields": {
+            "type": "object",
+            "description": "Individual primary key field values as object",
+            "properties": {
+              "Id": {
+                "type": "integer"
+              }
+            }
+          },
+          "fields": {
+            "type": "object",
+            "description": "Record fields data (excluding primary key)",
+            "properties": {
+              "CreatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "UpdatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "OrderRef": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "CustomerEmail": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "email"
+              },
+              "Amount": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "OrderDate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "IsPaid": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "Discount": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "OrdersRequest": {
+        "title": "Orders Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "fields": {
+            "type": "object",
+            "description": "Record fields data to be created/updated",
+            "properties": {
+              "OrderRef": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "CustomerEmail": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "email"
+              },
+              "Amount": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "OrderDate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "IsPaid": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "Discount": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "fields"
+        ]
+      },
+      "OrdersUpdateRequest": {
+        "title": "Orders Update Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "description": "Record identifier (primary key value) for the record to be updated"
+          },
+          "fields": {
+            "type": "object",
+            "description": "Record fields data to be updated",
+            "properties": {
+              "OrderRef": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "CustomerEmail": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "email"
+              },
+              "Amount": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "OrderDate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "IsPaid": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "Discount": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "Notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "type": "object",
+            "description": "Update only if the record still holds these values, checked by the server in the same transaction; otherwise nothing is written and the call answers 409. Keys are field names, values are compared for equality as a read returns them (`null` means empty; `{ \"blank\": true }` and `{ \"notblank\": true }` also work, and are the only forms a link field takes). To link records only while no other record has them (has-many, one-to-one), update them from the other table with `{ \"blank\": true }` on their link field back. `UpdatedAt` serves as the record's version, except on MySQL, SQL Server and Oracle, which store it to the second and refuse it. A link condition doesn't hold against a plain link write to a has-many or many-to-many field. In a bulk call every condition must hold, or no record is written.",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "fields"
+        ]
+      },
+      "OrdersIdRequest": {
+        "title": "Orders Id Request",
+        "type": "object",
+        "description": "",
+        "x-internal": false,
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "description": "Record identifier (primary key value) for the record to be deleted"
+          },
+          "expected": {
+            "type": "object",
+            "description": "Delete only if the record still holds these values, checked by the server in the same transaction; otherwise nothing is written and the call answers 409. Keys are field names, values are compared for equality as a read returns them (`null` means empty; `{ \"blank\": true }` and `{ \"notblank\": true }` also work, and are the only forms a link field takes). `UpdatedAt` serves as the record's version, except on MySQL, SQL Server and Oracle, which store it to the second and refuse it. A link condition doesn't hold against a plain link write to a has-many or many-to-many field. In a bulk call every condition must hold, or no record is written.",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "xcToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "xc-token",
+        "description": "API token"
+      },
+      "bearerAuth": {
+        "name": "Authorization",
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Bearer token authentication. Use 'Authorization: Bearer <token>' header format. This is an alternative to the xc-token header."
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "BadRequest",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "Example 1": {
+                "value": {
+                  "error": "ERR_INVALID_REQUEST_BODY",
+                  "message": "Property 'id' is required on index 0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Unauthorized",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "Example 1": {
+                "value": {
+                  "error": "ERR_AUTHENTICATION_REQUIRED",
+                  "message": "Authentication required - Invalid token"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "Example 1": {
+                "value": {
+                  "error": "ERR_FORBIDDEN",
+                  "message": "Forbidden - You do not have permission to perform this action"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "NotFound",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "Example 1": {
+                "value": {
+                  "error": "ERR_RECORD_NOT_FOUND",
+                  "message": "Record '99999' not found"
+                }
+              }
+            }
+          }
+        }
+      },
+      "UnprocessableEntity": {
+        "description": "Unprocessable entity: an unknown field, view or table, or an invalid filter or sort",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "Example 1": {
+                "value": {
+                  "error": "ERR_INVALID_FILTER",
+                  "message": "Invalid filter field 'Nope' not found"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "xcToken": []
+    },
+    {
+      "bearerAuth": []
+    }
+  ]
+}
